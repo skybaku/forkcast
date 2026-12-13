@@ -1,0 +1,67 @@
+{
+  "runId": "fc-wp-20261213092243-03053",
+  "asOf": "2024-07-31T17:00:00Z",
+  "scope": "historical-replay",
+  "current": "7.9.2",
+  "target": "8.0.x",
+  "keep": [
+    "woocommerce",
+    "paypal"
+  ],
+  "sourceOK": true,
+  "options": [
+    {
+      "id": "f1",
+      "role": "upgrade",
+      "from": "7.9.2",
+      "to": "8.0.0",
+      "paypal": "keep",
+      "publishedAt": "2024-07-31T11:45:32Z",
+      "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+      "passes": 0,
+      "reasons": [
+        "store"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "f2",
+      "role": "control",
+      "from": "7.9.2",
+      "to": "8.0.0",
+      "paypal": "off",
+      "publishedAt": "2024-07-31T11:45:32Z",
+      "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+      "passes": 5,
+      "reasons": [
+        "control",
+        "paypal"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "f3",
+      "role": "upgrade",
+      "from": "7.9.2",
+      "to": "8.0.1",
+      "paypal": "keep",
+      "publishedAt": "2024-07-31T16:51:20Z",
+      "archiveSha256": "8074ee9e12b309a26c10f72ef7b379900bd9c0e1b896804eb7fd23cae8a45ef9",
+      "passes": 5,
+      "reasons": [],
+      "eligible": true
+    }
+  ],
+  "action": "review",
+  "selected": "f3",
+  "targetVersion": "8.0.1",
+  "changes": [
+    {
+      "plugin": "WooPayments",
+      "from": "7.9.2",
+      "to": "8.0.1",
+      "archiveSha256": "8074ee9e12b309a26c10f72ef7b379900bd9c0e1b896804eb7fd23cae8a45ef9"
+    }
+  ],
+  "applied": false
+}

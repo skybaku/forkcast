@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Forkcast · WooPayments</title>
+<style>
+:root{color-scheme:light;--paper:#f5f7f5;--ink:#103532;--faint:#536d68;--dark:#0a3d36;--teal:#01644f;--mint:#dff3e9;--line:#cfddd7;--bad:#a72d29;--warm:#8b5317;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+button,a{font:inherit;cursor:pointer;touch-action:manipulation}button{border:0;background:none;color:inherit;padding:0}
+a{color:var(--teal);text-underline-offset:4px}button:focus-visible,a:focus-visible{outline:3px solid #068dbe;outline-offset:3px}
+svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle}p,h1,h2,h3,figure,dl,dd{margin:0}h1,h2,h3{letter-spacing:-.035em;line-height:1.15;text-wrap:balance}h1{font-size:clamp(31px,2.7vw,41px)}h2{font-size:25px}
+em{color:var(--teal);font-style:normal}hr{border:0;border-top:1px solid var(--line);margin:0}
+.wrap{width:min(1240px,92vw);margin:auto}.row,.between,nav{display:flex;align-items:center;gap:12px}.between{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}header>.wrap{min-height:76px;gap:20px}
+.logo{font-size:24px;font-weight:760;letter-spacing:-1.2px;gap:9px}
+.logo i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--dark);color:#a2f4c1}.logo svg{width:25px;height:25px}
+nav{gap:4px}nav button{display:inline-flex;gap:8px;align-items:center;font-weight:600;font-size:15px;color:var(--faint);padding:8px 12px;border-radius:9px}
+nav button i,.letter{display:inline-grid;place-items:center;font:600 13px var(--mono);width:24px;height:24px;border:1px solid #bccdc6;color:#3c5b52;border-radius:50%;font-style:normal;flex-shrink:0}
+nav button[aria-current="step"]{color:#075040;background:var(--mint)}
+nav button[aria-current="step"] i{background:var(--teal);color:white;border-color:var(--teal)}
+nav button:not([aria-current]):hover,.lite:hover,.pill button:hover{background:#eaf0ed}nav>span{height:1px;width:15px;background:#bccfc8}
+.lite,.outline,.link,.action,.tiny{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:610;border-radius:10px}
+.lite,.outline{padding:9px 14px}.outline{background:white;border:1px solid #c4d3cd}.outline:hover{border-color:#638577;background:#f6fbf8}
+.action{padding:13px 22px;gap:13px;background:var(--teal);color:white;font-size:17px;box-shadow:inset 0 -2px #0001}
+.action:hover{background:#06483b}.action svg{width:20px;height:20px}
+.link{color:var(--teal);text-decoration:underline;text-underline-offset:4px;font-size:14px}.link:hover,a:hover{color:#098269}
+.tiny{font-size:13px;color:var(--faint);gap:5px;padding:4px 6px}.tiny:hover{background:#eef4ef}
+small,.muted{font-size:14px;color:var(--faint);line-height:1.5}
+main{padding:30px 0 24px;min-height:calc(100svh - 154px)}
+footer{font-size:13px;color:var(--faint);border-top:1px solid var(--line);padding:16px 0 24px}footer .link{font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:650;padding:5px 10px;border-radius:7px;line-height:1.4;white-space:nowrap;background:#eaf0ed;color:#405e56}
+.ok{color:var(--teal);background:#e0f4e9}.bad{color:var(--bad);background:#ffebe7}.warn{color:var(--warm);background:#fff1d5}
+.tag svg{width:16px;height:16px}
+.card{border-radius:17px;background:white;border:1px solid var(--line);overflow:hidden;min-width:0}
+.kicker{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.075em;color:var(--teal)}
+.kicker:before{content:"";display:inline-block;height:3px;width:22px;vertical-align:middle;background:#159673;margin-right:10px;border-radius:3px}
+.time{padding:4px;gap:2px;border:1px solid var(--line);border-radius:11px;background:#e7eee9}
+.time button{padding:8px 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font:600 16px var(--mono);color:#3e5b53}
+.time button[aria-pressed=true]{color:#fff;background:var(--dark)}.time button[aria-pressed=false]:hover{background:#ffffffbd}
+.asof{gap:14px}.asof .smallDate{text-align:right;font-weight:620;color:var(--faint);font-size:13px;line-height:1.5}
+.bar{align-items:center;margin-bottom:22px}.bar p{margin-top:7px;font-size:16px;color:var(--faint)}.bar>div:first-child{max-width:72%}
+.bottom{margin-top:22px;min-height:53px}.bottom .muted{font-weight:520}
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;gap:4%;align-items:center;min-height:clamp(518px,70svh,740px)}
+.hero h1{font-size:clamp(40px,4vw,61px);line-height:1.08;letter-spacing:-.05em;margin:19px 0 16px;text-wrap:initial}
+.intro{color:var(--faint);font-size:18px;line-height:1.57}
+.facts{display:grid;gap:11px;margin:24px 0 29px}.pair{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:590}
+.mark{flex-shrink:0;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--mint);color:var(--teal)}
+.mark svg{width:16px;height:16px}.pair .mark{width:31px;height:31px;border-radius:9px}.pair .mark svg{width:18px;height:18px}
+.actions{gap:21px;flex-wrap:wrap}.sample{background:#123f38;position:relative;border-radius:23px;padding:23px 25px 21px;color:#effdf6;box-shadow:0 16px 46px #143b3310}
+.sample .line{font-size:15px;font-weight:600;margin-bottom:17px}.sample .tag{background:#28594b;color:#c2f7d4}.sample .line svg{color:#9feac9;margin-right:6px}
+.sample .capture{border-radius:11px;border:1px solid #ffffff74}.capture{display:block;position:relative;width:100%;background:#fafafa;overflow:hidden;cursor:zoom-in}
+.capture img{display:block;width:100%;height:auto}.capture .zoom{position:absolute;right:9px;bottom:9px;border-radius:8px;font-size:12px;font-weight:650;background:white;color:#254f49;box-shadow:0 1px 7px #1233;display:flex;gap:5px;align-items:center;padding:7px 9px}.zoom svg{width:16px;height:16px}
+.capture:hover .zoom{background:var(--mint)}
+.sample .caption{margin-top:16px;gap:9px;font-size:14px;font-weight:550;color:#d9ebe4;flex-wrap:wrap}.caption span{white-space:nowrap}
+.tree{display:grid;grid-template-columns:30% 9% 61%;align-items:center;min-height:362px;padding:28px 32px;background:linear-gradient(105deg,#e7f1ec 0%,#f1f5f2 44%,#f1f5f2);border:1px solid #d2e2d9;border-radius:20px}
+.origin{padding:23px 25px;border-radius:15px;background:#123e36;color:#fff}.origin small{color:#c3ddd2;font-weight:560}.origin strong{display:block;font-size:36px;line-height:1.2;letter-spacing:-.03em;margin-top:3px}
+.origin p{margin:16px 0 7px;font-size:15px}.origin .originlabel{display:flex;gap:8px;align-items:center;color:#b0eccd;font-weight:600;font-size:14px}
+.origin hr{margin:19px 0 15px;border-color:#407468}.origin .row{font-size:14px;gap:7px}.origin svg{color:#9ce1bd}
+.tree .paths{display:grid;gap:14px}.choice{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:15px;align-items:center;border:1px solid #ceded5;border-radius:14px;background:white;padding:16px 20px;min-height:98px}
+.choice h3{font-size:20px;line-height:1.35}.choice .muted{margin-top:4px}.choice small{margin-left:7px}
+.letter{width:34px;height:34px;border-radius:11px;background:#edf3ef;border-color:#d6e2da;font:700 17px Arial;color:var(--dark)}
+.flow{display:block;width:100%;height:100%}.branchesNote{margin-top:14px;font-size:14px;color:var(--faint)}
+.version{font:680 22px/1.2 Arial,sans-serif;letter-spacing:-.02em}.version span{font-weight:400;color:#82a296;margin:0 8px}
+.cards{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:18px}
+.trial{display:flex;flex-direction:column}.trial.best{border-color:#208565;box-shadow:inset 0 0 0 1px #208565}
+.trialTop{padding:17px 18px 15px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+.trialTop .row{gap:11px}.trialTop strong{font-size:21px;letter-spacing:-.015em;line-height:1.2}
+.trial .capture{border-block:1px solid var(--line);aspect-ratio:1.95}.trial .capture img{position:absolute;top:0}
+.trial .capture.failed{background:#f0f0f0}.trial .capture.failed img{top:1%;width:161%;left:-30.5%}
+.capture .http{position:absolute;bottom:13%;left:7%;font:600 16px var(--mono);color:var(--bad)}
+.trial .info{padding:16px 19px 19px;display:flex;flex-direction:column;gap:9px;flex:1}
+.testline{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:15px;color:#345349}.testline b{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.yes{color:var(--teal)}.no{color:var(--bad)}.off{color:var(--warm)}
+.testline svg{width:17px;height:17px}.trial .info hr{margin:3px 0 2px}.trial .info p{font-size:15px;line-height:1.45;font-weight:540}.trial .link{justify-content:flex-start;align-self:flex-start;margin-top:auto;padding-top:2px}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr));max-width:970px;margin:0 auto}.cards.two .capture{aspect-ratio:2.32}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.route{padding:28px 30px;background:#0c4139;color:white;border:0}.route.hold{background:#61451d}
+.route .tag{background:#d4fae2;color:var(--teal)}.route.hold .tag{color:#69410e;background:#ffe5af}
+.route h2{font-size:clamp(38px,4vw,57px);letter-spacing:-.04em;margin:18px 0 13px;line-height:1.15}
+.route h2 span{font-weight:400;color:#9be3b8;margin:0 10px}.route p{color:#ebf8f5;line-height:1.55;font-size:17px}
+.route .changes{display:grid;gap:10px;border-top:1px solid #ffffff4a;padding-top:19px;margin-top:24px}.route .changes .row{align-items:flex-start;font-size:15px;gap:9px}
+.route .changes svg{color:#aaefca;margin-top:2px}.hold .changes svg{color:#ffebb9}
+.proof>div:first-child{padding:15px 19px;font-size:15px;font-weight:640}
+.proof .capture{aspect-ratio:1.98;border-block:1px solid var(--line)}.proof .capture img{position:absolute;top:0}
+.proof .footnote{padding:14px 18px;color:var(--faint);font-size:14px}
+.strip{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 17px;margin-top:16px;background:#e8f1ec;border-radius:11px;color:#30584e;font-size:14px}
+.strip strong{display:inline-flex;align-items:center;gap:8px;font-weight:650}
+
+
+dialog{width:min(760px,93vw);max-height:91dvh;border:none;background:white;color:var(--ink);padding:0;border-radius:18px;box-shadow:0 30px 70px #10251f3a}
+dialog::backdrop{background:#062922b9;backdrop-filter:blur(2px)}dialog.wide{width:min(1250px,95vw)}.dialogBar{position:sticky;top:0;background:white;z-index:2;font-size:19px;font-weight:690;border-bottom:1px solid var(--line);padding:12px 22px}
+#close{padding:7px;border-radius:8px;background:#edf2ef;display:flex}.dialogBody{padding:21px 23px 24px}
+.dialogBody>p{font-size:15px;line-height:1.6;margin:10px 0}.dialogBody>p:first-child{margin-top:0}
+dialog h3{font-size:20px;margin-bottom:10px}dialog .grid{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+dialog .grid .capture{border:1px solid var(--line);border-radius:9px}.grid figure b{display:block;padding-bottom:9px}
+.summarylist{margin:15px 0 17px}.summarylist .between{font-size:15px;padding:10px 0;border-bottom:1px solid #e1eae5;align-items:flex-start}
+.summarylist .between dd{text-align:right;font-weight:620}.summarylist dt{color:var(--faint)}
+.pill{background:#eef3f0;border-radius:9px;padding:3px;gap:3px}.pill button{border-radius:7px;font-size:14px;padding:6px 13px;color:var(--faint);font-weight:620}
+.pill button[aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 3px #1232}
+.mono,pre{font:13px/1.5 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+pre{padding:12px 15px;border-radius:9px;background:#f0f5f2}.links{display:grid;gap:9px;margin:14px 0}
+.links a{display:block;text-decoration:none;border-radius:10px;padding:11px 14px;font-weight:600;border:1px solid var(--line)}
+.links a:hover{background:#f3f8f5}.links small{display:block;font-weight:440;margin-top:2px;font-size:13px}
+.wide .full img{display:block;margin:auto;width:100%;height:auto}
+.more{margin-top:15px}.more summary{font-size:14px;cursor:pointer;font-weight:660;color:var(--teal)}
+.inspector{margin-bottom:16px;flex-wrap:wrap}.stack{display:grid;gap:7px}
+@media(min-width:901px) and (max-height:830px){
+ header>.wrap{min-height:63px}main{padding:20px 0 16px;min-height:calc(100svh - 129px)}
+ .hero{min-height:clamp(490px,74svh,610px)}.sample{padding:19px 22px 17px}
+ .bar{margin-bottom:17px}.bar h1{font-size:34px}.bottom{margin-top:16px;min-height:46px}
+ .tree{padding:24px 30px}.action{padding:12px 21px;font-size:16px}
+ .trialTop{padding-block:14px}.trial .info{padding-block:13px;gap:7px}
+ .route{padding:24px 27px}.proof>div:first-child{padding-block:13px}.proof .capture{aspect-ratio:2.14}
+ .strip{padding:12px 17px;margin-top:13px}.route h2{font-size:49px}.route .changes{padding-top:16px;margin-top:20px}
+ footer{padding-block:12px 15px}
+}
+@media(min-width:1151px) and (max-height:760px){
+ .route{padding-block:21px}.route h2{margin:13px 0 10px}.route .changes{padding-top:14px;margin-top:16px}
+ .proof>div:first-child,.proof .footnote{padding-block:10px}.proof .capture{aspect-ratio:2.24}
+ .strip{margin-top:11px;padding-block:9px}.bottom{margin-top:13px}
+ .trial .info{padding-block:11px;gap:6px}.trialTop{padding-block:12px}
+ .dialogBody{padding:16px 21px 18px}.dialogBody>p{margin:8px 0}.summarylist{margin:10px 0 13px}.summarylist .between{padding:8px 0}
+ dialog pre{margin:9px 0}.dialogBar{padding:10px 20px}
+}
+@media(max-width:1150px){
+ .wrap{width:94vw}nav button{padding:7px;font-size:14px;gap:5px}nav>span{width:8px}.hero{gap:3%}.intro{font-size:16px}.pair{font-size:15px}.hero h1{font-size:41px} .tree{padding:20px}.origin{padding:20px}.choice{padding:15px;gap:10px}.trialTop{padding:13px}.trialTop .row{gap:7px}.trialTop strong{font-size:19px}.trial .info{padding:13px}.tag{font-size:12px;padding:5px 8px}.cards{gap:10px}
+ .proof .capture{aspect-ratio:1.7}.route{padding:22px}.route p{font-size:16px}.caption span{font-size:13px}
+ .sample .line{font-size:14px}.bar>div:first-child{max-width:66%}.bar p{font-size:15px}.bar h1{font-size:30px}
+ .choice small{margin-left:0}.tree{grid-template-columns:31% 7% 62%}
+}
+@media(max-width:900px){
+ .wrap{width:min(92vw,680px)}header>.wrap{flex-wrap:wrap;gap:12px;padding:12px 0}nav{order:3;width:100%;justify-content:space-between}nav button{font-size:14px;padding:8px}nav>span{display:none}
+ .hero,.summary{display:grid;grid-template-columns:1fr;gap:24px;min-height:0}.hero{padding:4px 0}.hero h1{font-size:42px}
+ .bar,.bottom,footer,.strip{flex-wrap:wrap}main{padding:22px 0;min-height:auto}.bar{margin-bottom:15px}.bar>div:first-child{max-width:none;width:100%}.bar h1{font-size:30px}.bar p{font-size:15px}
+ .asof{width:100%;justify-content:space-between}.asof .smallDate{text-align:left}.asof .smallDate br{display:none}.smallDate span{display:inline-block;margin-left:6px}
+ .tree{grid-template-columns:1fr;padding:13px;gap:0}.flow{display:none}.paths{padding:18px 0 0 18px;position:relative}.paths:before{content:"";position:absolute;top:0;left:2px;height:calc(100% - 50px);border-left:1.5px solid #709481}
+ .choice{position:relative;min-height:93px}.choice:before{content:"";width:16px;position:absolute;top:50%;right:100%;border-top:1.5px solid #709481}
+ .origin strong{font-size:28px;display:inline}.origin p{display:inline;margin-right:9px}.origin .originlabel{margin-bottom:4px}.origin hr{margin:10px 0}.origin{padding:17px}
+ .cards,.cards.two{grid-template-columns:1fr}.cards{gap:16px}.trialTop,.trial .info{padding:16px 18px}.trial .capture{aspect-ratio:2.15}.trialTop .row{gap:12px}
+ .summary{gap:15px}.proof .capture{aspect-ratio:1.9}.strip{padding:12px 15px}
+ .bottom .action{order:3}.sample .caption{justify-content:flex-start}.sample .caption span:not(:first-child):before{content:"· ";margin-right:4px}
+ .bottom{margin-top:15px}.bottom .actions{gap:12px}
+ .facts{margin:17px 0 22px}.proof .footnote{padding:14px}footer.between{gap:6px}
+}
+@media(max-width:560px){
+ header>.wrap{gap:10px}.logo{font-size:20px}.logo i{width:29px;height:29px}.logo svg{width:22px;height:22px}.headtools button{padding:7px 9px;font-size:13px}
+ nav button{padding:7px 5px;gap:4px;font-size:13px}nav button i{width:18px;height:18px;font-size:11px}
+ .hero h1{font-size:clamp(31px,8.2vw,39px);margin:13px 0}.hero .intro{font-size:16px}.kicker{font-size:12px}.pair{font-size:14px;gap:9px}
+ .action{font-size:15px;padding:12px 17px;gap:8px}.actions{gap:15px}.sample{padding:13px 14px}.sample .line{font-size:13px;margin-bottom:12px}.sample .line svg{display:none}.sample .caption{gap:5px;margin-top:10px}
+ .muted,small,.sample .caption span,.strip,footer{font-size:13px}.tag{font-size:12px}.bar h1{font-size:26px}.bar p{font-size:14px}.time button{padding:7px 11px;font-size:14px}.asof{gap:7px}.asof .smallDate{font-size:12px}
+ .tree{padding:10px}.choice{padding:11px;gap:8px;grid-template-columns:29px 1fr;min-height:100px}.choice .tag{grid-column:2;justify-self:start;white-space:normal}.version{font-size:20px}.letter{width:29px;height:29px}
+ .bottom .lite{padding:7px}.bottom .action{margin-left:auto}.bottom .actions{width:100%}.bottom .outline{font-size:14px;padding:9px 11px}
+ .route{padding:19px}.route h2{font-size:34px;margin:13px 0}.route p{font-size:15px}.route .changes{padding-top:13px;margin-top:14px}.route .changes .row{font-size:14px}
+ .dialogBar{padding:11px 14px;font-size:16px}.dialogBody{padding:16px}.dialogBody>p{font-size:14px}.summarylist .between{font-size:14px}.summarylist dt,.summarylist dd{min-width:0;overflow-wrap:anywhere}
+ dialog .grid{grid-template-columns:1fr}.mono,pre{font-size:12px}.pill button{font-size:13px}
+}
+@media(max-width:410px){nav button i{display:none}.sample .line{gap:5px}.asof .smallDate br{display:block}.smallDate span{margin:0}.headtools svg{display:none}.bottom .actions{gap:6px}}
+</style>
+</head>
+<body>
+<header><div id="bar" class="wrap between"></div></header>
+<main id="stage" class="wrap"></main>
+<footer class="wrap between" id="foot"></footer>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="dialogBar between"><span id="dialogTitle"></span><button id="close" data-action="close"></button></div><div id="content"></div></dialog>
+<noscript>Enable JavaScript to view the offline replay.</noscript>
+<script>
+'use strict';
+const raw='@@RUN@@',digest='@@DIGEST@@',pictures=@@IMAGES@@;
+const bytes=Uint8Array.from(atob(raw),c=>c.charCodeAt(0));
+const data=JSON.parse(new TextDecoder().decode(bytes));
+const $=s=>document.querySelector(s);
+const R=data.results, base=R.baseline, plugins=base.plugins, from=plugins.woopayments.version;
+let step=0, period='latest';
+const decision=()=>data.decisions[period];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GH='https://github.com/Automattic/woocommerce-payments/',issue=GH+'issues/9195', pp='https://github.com/woocommerce/woocommerce-paypal-payments/issues/2481';
+const dpaths={
+ logo:'M7 16V8M7 14C7 10 17 14 17 8M4 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M4 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0 M14 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0',
+ next:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7 7-7-7 7-7',ok:'M5 12l4 4 10-10',bad:'M6 6l12 12M6 18 18 6',warn:'M12 5v9m0 4v.5',
+ zoom:'M8 4H4v4M16 4h4v4M8 20H4v-4m12 4h4v-4',down:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ book:'M12 6q-4-3-9-2v15q5-1 9 2 4-3 9-2V4q-5-1-9 2v15',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ cart:'M2 4h3l3 12h11l2-8H6M9 20h1m7 0h1',site:'M3 4h18v16H3zM3 9h18M7 6.5h1',
+ ext:'M10 5H5v14h14v-5M13 4h7v7m0-7-10 10',dash:'M5 12h14'
+};
+const ic=k=>'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="'+dpaths[k]+'"/></svg>';
+const btn=(k,s,cls='',extra='')=>'<button data-action="'+k+'" class="'+cls+'" '+extra+'>'+s+'</button>';
+const link=(url,s,cls='')=>'<a href="'+esc(url)+'" class="'+cls+'" target="_blank" rel="noopener noreferrer">'+s+'</a>';
+const tag=(s,c='')=>'<span class="tag '+c+'">'+s+'</span>';
+const next=(s,k='next')=>btn(k,s+ic('next'),'action');
+const label=id=>String.fromCharCode(64+Number(id.slice(1)));
+const letter=id=>'<span class="letter">'+label(id)+'</span>';
+const img=(n,alt)=>'<img alt="'+esc(alt)+'" width="1360" height="860" src="'+pictures[n+'.png']+'">';
+const capture=(n,alt,failed=false)=>btn('zoom-'+n,img(n,alt)+(failed?'<span class="http">HTTP '+R[n].requests[1].status+'</span>':'')+'<span class="zoom">'+ic('zoom')+'Original</span>','capture'+(failed?' failed':''));
+const back=()=>btn('back',ic('back')+'Back','lite');
+const passCount=r=>r.requests.filter(x=>x.passed).length;
+const dates=()=>'<div class="row asof"><div class="smallDate">July 31, 2024<br> <span>Releases as of · UTC</span></div><div class="time row">'+['early','latest'].map(k=>btn('time-'+k,data.decisions[k].asOf.slice(11,16),'','aria-pressed="'+(period===k)+'"')).join('')+'</div></div>';
+const heading=(title,desc)=>'<div class="bar between"><div><h1>'+title+'</h1><p>'+desc+'</p></div>'+dates()+'</div>';
+const isControl=o=>o.role==='control';
+const ret=o=>R[o.id].pluginsAfter.paypal.active;
+const status=o=>o.eligible?tag(ic('ok')+'Meets goal','ok'):isControl(o)?tag('Control only','warn'):tag('Excluded','bad');
+
+
+function header(){
+ const items=['Current store','Paths','Validation','Decision'];
+ $('#bar').innerHTML=btn('step-0','<i>'+ic('logo')+'</i>Forkcast','logo row')+
+ '<nav aria-label="Upgrade plan">'+items.map((name,i)=>btn('step-'+i,'<i>'+(i+1)+'</i>'+name,'',i===step?'aria-current="step"':'')).join('<span></span>')+'</nav>'+
+ '<div class="headtools row">'+btn('record',ic('book')+'Evidence','lite')+'</div>';
+ $('#foot').innerHTML='<span>Recorded on Archil · WooCommerce sample store · No live payment or deployment</span>'+
+ btn('public','Public incident · WooPayments #9195 '+ic('ext'),'link');
+ $('#close').setAttribute('aria-label','Close');$('#close').innerHTML=ic('bad');
+ document.title='Forkcast · '+items[step]+' · WooPayments';
+}
+function start(){
+ const item=(i,x)=>'<div class="pair"><span class="mark">'+ic(i)+'</span>'+x+'</div>';
+ return '<section class="hero"><div><div class="kicker">WooPayments · July 31, 2024</div><h1>'+
+ 'Can we upgrade<br>and <em>keep PayPal?</em></h1><p class="intro">'+
+ ('This store runs WooPayments '+from+'. Let’s find a path to 8.0.x that keeps the store working.')+'</p>'+
+ '<div class="facts">'+item('lock',('Keep PayPal Payments '+plugins.paypal.version+' active'))+
+ item('cart','Pass all five checks from shop to cart')+'</div>'+
+ '<div class="actions row">'+next('Find upgrade paths')+btn('inventory','Inspect setup','link')+'</div></div>'+
+ '<div class="sample"><div class="between line"><span>'+ic('site')+'Current store</span>'+tag(ic('ok')+'5 checks passed')+'</div>'+
+ capture('baseline','Shop product page before upgrading')+
+ '<div class="caption between"><span>WooPayments '+from+'</span><span>WooCommerce '+plugins.woocommerce.version+'</span><span>WordPress '+data.runtime.wordpress+'</span></div></div></section>';
+}
+function plan(){
+ const d=decision(),versions=[...new Set(d.options.map(o=>o.to))];
+ const about=versions.length===1?
+ 'Only one stable 8.0 release was available. A second copy helps isolate the PayPal conflict.':
+ 'Two stable releases fit the goal. Each trial starts from the same healthy store.';
+ const entry=o=>'<div class="choice">'+letter(o.id)+'<div><div class="version">'+from+'<span>→</span>'+o.to+'</div><div class="muted">'+
+ (isControl(o)?'Disable PayPal first to isolate a conflict':'Upgrade WooPayments only · PayPal stays on')+'</div></div>'+
+ (isControl(o)?tag('Control only','warn'):tag('Released '+o.publishedAt.slice(11,16)+' UTC'))+'</div>';
+ return heading('Which versions can we try?',about)+
+ '<section class="tree"><div class="origin"><div class="originlabel">'+ic('logo')+'Starting point</div><p>WooPayments</p><strong>'+from+'</strong><hr>'+
+ '<div class="row">'+ic('ok')+'PayPal '+plugins.paypal.version+' · Active</div><small>One isolated copy per trial</small></div>'+
+ '<svg class="flow" aria-hidden="true"></svg><div class="paths">'+d.options.map(entry).join('')+'</div></section>'+
+ '<div class="between bottom"><div class="row">'+back()+btn('catalog','How releases were selected','link')+'</div>'+
+ next('View parallel checks')+'</div>';
+}
+function tree(){
+ const el=$('.flow');
+ if(!el||!el.clientWidth)return;
+ const b=el.getBoundingClientRect(),x=b.width,y=b.height/2;
+ const ys=[...document.querySelectorAll('.choice')].map(c=>{const r=c.getBoundingClientRect();return r.top+r.height/2-b.top});
+ let html='<g fill="none" stroke="#578e7b" stroke-width="1.8"><path d="M0 '+y+' H'+(x*.4)+'"/>';
+ for (const end of ys){
+  html+='<path d="M'+(.4*x)+' '+y+' V'+end+' H'+(x-4)+'"/><path d="M'+(x-10)+' '+(end-5)+'l6 5-6 5"/>';
+ }
+ el.innerHTML=html+'</g><circle cx="'+(.4*x)+'" cy="'+y+'" r="4.3" fill="#117559"/>';
+}
+function verdict(o){
+ if(o.eligible) return 'All five checks passed with both plugins active.';
+ if(isControl(o)) return 'This test disabled PayPal, which the store needs.';
+ if(o.reasons.includes('store')) return o.passes===0&&R[o.id].requests.every(q=>q.status===500)?
+ 'Even the product page returns HTTP 500.':'Store behavior changed.';
+ return 'This path did not meet every requirement.';
+}
+function validatePage(){
+ const d=decision();
+ const trial=o=>{
+   const pass=!o.reasons.includes('store'),ok=ret(o);
+   const name='Store checks',on=ok?'Active':'Disabled';
+   return '<article class="card trial '+(o.eligible?'best':'')+'"><div class="trialTop"><div class="row">'+letter(o.id)+'<strong>'+o.to+'</strong></div>'+status(o)+'</div>'+
+   capture(o.id,'Product page in sandbox '+label(o.id),R[o.id].requests[1].status===500)+
+   '<div class="info"><div class="testline">'+name+'<b class="'+(pass?'yes':'no')+'">'+ic(pass?'ok':'bad')+o.passes+' / 5 passed</b></div>'+
+   '<div class="testline">PayPal Payments<b class="'+(ok?'yes':'off')+'">'+ic(ok?'ok':'dash')+on+'</b></div><hr><p>'+verdict(o)+'</p>'+
+   btn('detail-'+o.id,'See checks'+ic('next'),'link')+'</div></article>';
+ };
+ return heading('Which path passes both requirements?',
+ ('These Archil forks tested different changes in parallel. Each started on WooPayments '+from+'.'))+
+ '<section class="cards '+(d.options.length===2?'two':'')+'" style="--count:'+d.options.length+'">'+d.options.map(trial).join('')+'</section>'+
+ '<div class="between bottom"><div class="row">'+back()+btn('source','Recheck the original store','link')+'</div>'+next('View decision')+'</div>';
+}
+function decisionPage(){
+ const d=decision(), chosen=d.options.find(o=>o.id===d.selected),go=!!chosen, sourceOK=d.sourceOK;
+ const title=go?(d.options.filter(o=>o.eligible).length===1?'One direct path meets the goal.':'Recommended upgrade path'):'Hold this upgrade.';
+ const subtitle=go?'Review the change to WooPayments. All other plugins stay as they were.':'No available path meets both requirements at this cutoff.';
+ const action=go?from+'<span>→</span>'+chosen.to:'Stay on '+from;
+ const skipped=d.options.filter(o=>!isControl(o)&&!o.eligible&&o.publishedAt<chosen?.publishedAt).map(o=>o.to).join(', ');
+ const story=go?(skipped?('Skip '+skipped+'. '):'')+('Upgrade directly to '+chosen.to+' with PayPal Payments enabled.'):
+ 'Keep the current version until a release passes every check with PayPal active.';
+ const flag=(s,good)=>'<div class="row">'+ic(good?'ok':'dash')+s+'</div>';
+ const nextSteps=go?flag('WooCommerce stays on '+plugins.woocommerce.version,true)+flag('All five store checks passed',true)+flag('No changes applied to a live store',true):
+ d.options.map(o=>flag(o.to+(isControl(o)?' · PayPal disabled for this control':' with PayPal · '+(o.reasons.includes('store')?'Store checks failed':'Not verified')),false)).join('')+
+ flag('Check again after the next stable release',true);
+ const picture=go?chosen.id+'-cart':'source-cart';
+ return heading(title,subtitle)+'<section class="summary"><article class="card route '+(go?'':'hold')+'">'+
+ tag(go?'Proposed change · Awaiting review':'No qualifying upgrade')+
+ '<h2>'+action+'</h2><p>'+story+'</p><div class="changes">'+nextSteps+'</div></article>'+
+ '<article class="card proof"><div class="between"><span>Cart on '+(go?chosen.to:from)+'</span>'+btn('compare','Compare pages','link')+'</div>'+
+ capture(picture,'Cart on the test store')+'<div class="footnote">'+
+ 'The cart contains one Beanie for $18.00. Checkout and payment were outside this test.</div></article></section>'+
+ '<div class="strip"><strong>'+ic(sourceOK?'ok':'warn')+(sourceOK?('Original rechecked · '+from+' · 5/5 passed'):'Source verification failed')+'</strong>'+
+ '<span>Historical case only. These versions are out of date today.</span></div>'+
+ '<div class="between bottom">'+back()+'<div class="actions row">'+
+ (period==='early'?btn('later','See the 17:00 options'+ic('next'),'action'):btn('early-decision','What about 12:00?','outline'))+
+ btn('export',ic('down')+'Export decision',period==='early'?'outline':'action')+'</div></div>';
+}
+
+
+const dl=rows=>'<dl class="summarylist">'+rows.map(([name,value])=>'<div class="between"><dt>'+name+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+const checkNames=()=>['Storefront home','Product and add button','Catalog price · $18','Add one item','Cart · 1 item, $18'];
+function dialog(title,content,wide=false){
+ const el=$('#modal');$('#dialogTitle').textContent=title;el.className=wide?'wide':'';
+ $('#content').innerHTML='<div class="dialogBody">'+content+'</div>';if(!el.open) el.showModal();
+ el.scrollTop=0;
+}
+function table(n){
+ const r=R[n];
+ return dl(r.requests.map((q,i)=>[checkNames()[i],'<span class="'+(q.passed?'yes':'no')+'">'+ic(q.passed?'ok':'bad')+' HTTP '+q.status+'</span>']));
+}
+function snap(n,cap){return '<figure><b>'+cap+'</b>'+capture(n,cap)+'</figure>';}
+function inspect(n,cart=false){
+ const row=R[n],o=decision().options.find(t=>t.id===n);
+ const title=o?label(o.id)+' · WooPayments '+o.to:n==='source'?'Original store after the trials':'Current environment';
+ const note=o?verdict(o):n==='source'?
+ 'The original sandbox was restarted after all trials. Its initial site files and database tables matched the saved baseline.':
+ 'Forkcast read the plugin versions and activation state inside the Archil test store.';
+ const controls='<div class="between inspector"><div class="row pill">'+btn('detail-'+n,'Product','','aria-pressed="'+!cart+'"')+
+ (row.cartCaptureSha256?btn('cart-'+n,'Cart','','aria-pressed="'+cart+'"'):'')+'</div>'+
+ tag(row.plugins.paypal.active?'PayPal '+plugins.paypal.version+' · Active':'PayPal disabled',row.plugins.paypal.active?'ok':'warn')+'</div>';
+ const tech='<details class="more"><summary>Request details and SHA-256</summary><pre>'+esc(row.requests.map(q=>'GET '+q.path+'\nHTTP '+q.status+' · '+JSON.stringify(q.detail)+'\n'+q.responseSha256).join('\n\n'))+'</pre></details>';
+ const raw=row.matchedFatal?'<pre class="bad">'+esc(row.matchedFatal)+'</pre>':row.fatal?'<pre class="bad">PHP Fatal error</pre>':'';
+ dialog(title,controls+'<div class="grid"><div>'+capture(n+(cart?'-cart':''),title)+'<div class="muted caption">WordPress '+data.runtime.wordpress+' · WooCommerce '+row.plugins.woocommerce.version+' · WooPayments '+row.plugins.woopayments.version+'</div></div>'+
+ '<div><p>'+note+'</p>'+table(n)+raw+'</div></div>'+tech,true);
+}
+function compare(cart=true){
+ const d=decision(), t=d.selected||'source',suffix=cart?'-cart':'';
+ dialog((d.selected?'Before and after the upgrade':'Recheck the original store'),'<div class="between inspector"><div class="row pill">'+btn('both-product','Product','','aria-pressed="'+!cart+'"')+btn('compare','Cart','','aria-pressed="'+cart+'"')+'</div>'+
+ tag('PayPal enabled on both','ok')+'</div><div class="grid">'+
+ snap('baseline'+suffix,'Before · '+from)+snap(t+suffix,(d.selected?'Trial · ':'Original rechecked · ')+(d.targetVersion||from))+'</div>'+
+ '<p class="muted">Each image is an original Chromium capture. The store uses a WooCommerce sample product. No payment was attempted.</p>',true);
+}
+function catalog(){
+ const d=decision(),list=data.catalog.releases.filter(r=>r.publishedAt<=d.asOf);
+ dialog('Official release selection','<p>'+
+ ('Keep stable 8.0.x releases newer than '+from+' and published by the cutoff. Check each package against the pinned URL, size and SHA-256.')+'</p>'+
+ dl(list.map(r=>[link(r.releaseUrl,esc(r.tag)+' ↗'),r.prerelease?'Pre-release · excluded':r.tag===from?'Current':tag('Candidate · '+r.publishedAt.slice(11,16)+' UTC','ok')]))+
+ '<p class="muted">The historical feed covers July 15–31, 2024. The control trial switches off PayPal on the earliest 8.0 release and cannot be recommended.</p>'+link('https://github.com/Automattic/woocommerce-payments/releases','GitHub releases ↗','link'));
+}
+function record(){
+ const count=Object.keys(data.forks).length,secs=(data.elapsedMs/1000).toFixed(2);
+ dialog('Archil run evidence','<p>A fresh WordPress test store on Archil used verified historical releases. We reopened the starting sandbox after testing its copies. No production site was connected.</p>'+
+ dl([['Recorded',data.startedAt.slice(0,10)+' · '+data.region],
+ ['Time to decision',secs+' s'],
+ ['Parallel forks · complete run',''+count],
+ ['Starting site and DB fingerprint','Matched in all copies'],
+ ['Egress while testing','Blocked'],
+ ['Sandboxes remaining',String(data.remaining)]])+
+ '<p class="muted">Both historical cutoffs filter the same recording. Changing the time never creates new sandboxes.</p>'+
+ '<pre>'+esc(data.runId+'\n'+data.runtime.browser+'  ·  PHP '+data.runtime.php+'\n\nSite + DB · SHA-256\n'+data.snapshot+'\n\nevidence.json · SHA-256\n'+digest)+'</pre><div class="row actions">'+
+ btn('json',ic('down')+'Download JSON','outline')+btn('public','Public report ↗','link')+'</div>');
+}
+function publicInfo(){
+ const refs=[
+  [issue,'WooPayments #9195','Original steps and PHP error on line 47'],
+  [pp+'#issuecomment-2260775667','PayPal Payments #2481','An affected user described the outage.'],
+  [GH+'pull/9200','WooPayments PR #9200','The maintainers changed the Direct Checkout implementation.'],
+  ...data.catalog.releases.filter(r=>!r.prerelease).map(r=>[r.releaseUrl,'WooPayments '+r.tag,r.publishedAt.replace('T',' ').replace('Z',' UTC')])
+ ];
+ dialog('A documented compatibility incident','<p>On July 31, 2024, users reported that WooPayments 8.0.0 broke stores with PayPal Payments active. The test store reproduced the same error using official releases. The recommendation concerns that historical day only.</p><div class="links">'+
+ refs.map(([url,title,desc])=>link(url,esc(title)+' ↗<small>'+esc(desc)+'</small>')).join('')+'</div>');
+}
+
+
+function download(file,body,mime){
+ const u=typeof body==='string'&&body.startsWith('data:image/png;')?body:URL.createObjectURL(new Blob([body],{type:mime}));
+ const a=document.createElement('a');a.href=u;a.download=file;document.body.appendChild(a);a.click();a.remove();
+ if(u.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(u),1200);
+}
+function report(){
+ const d=decision(), chosen=d.options.find(o=>o.id===d.selected);
+ const details=d.options.map(o=>'- '+label(o.id)+' · '+o.from+' → '+o.to+' · '+o.passes+'/5 · PayPal '+(ret(o)?'active':'off')+' · '+verdict(o));
+ const lines=['# Forkcast · Upgrade decision','',
+ 'Historical cutoff '+d.asOf,'',
+ '**'+(chosen?'WooPayments '+from+' → '+chosen.to:'Hold the upgrade. Keep '+from)+'**','',
+ 'Keep PayPal Payments '+plugins.paypal.version+' · WooCommerce '+plugins.woocommerce.version,'',...details,'',
+ ...(chosen?['Official release '+GH+'releases/tag/'+chosen.to,'','SHA-256 · '+chosen.archiveSha256,'']:[]),
+ 'The starting store was rechecked after the trials. WooPayments '+R.source.plugins.woopayments.version+' · '+passCount(R.source)+'/5','',
+ 'Review only. No live deployment or real payments. These historical versions should not be installed today.','',
+ 'Archil recording '+data.runId,'',issue,''];
+ download('Forkcast-'+d.asOf.slice(11,13)+'UTC-EN.md',lines.join('\n'),'text/markdown;charset=utf-8');
+}
+function render(){
+ header();
+ $('#stage').innerHTML=[start,plan,validatePage,decisionPage][step]();tree();
+ window.scrollTo(0,0);
+}
+function act(key){
+ if(key==='close')return $('#modal').close();
+ if(key==='json')return download('evidence.json',bytes,'application/json');
+ if(key==='export')return report();
+ if(key==='public')return publicInfo();
+ if(key==='record')return record();
+ if(key==='catalog')return catalog();
+ if(key==='inventory')return inspect('baseline');
+ if(key==='source')return inspect('source');
+ if(key==='compare'||key==='both-product')return compare(key==='compare');
+ if(key.startsWith('detail-'))return inspect(key.slice(7));
+ if(key.startsWith('cart-'))return inspect(key.slice(5),true);
+ if(key.startsWith('png-')){const file=key.slice(4)+'.png';return download(file,pictures[file]);}
+ if(key.startsWith('zoom-')){
+   const n=key.slice(5);
+   return dialog('Original screenshot · '+n+'.png','<div class="between inspector"><span class="muted">Chromium · 1360 × 860 · Archil</span>'+btn('png-'+n,ic('down')+' PNG','outline')+'</div><div class="full">'+img(n,n)+'</div>',true);
+ }
+ if(key==='next')step=Math.min(3,step+1);
+ else if(key==='back')step=Math.max(0,step-1);
+ else if(key==='early-decision')period='early';
+ else if(key==='later'){period='latest';step=1;}
+ else if(key.startsWith('time-'))period=key.slice(5);
+ else if(key.startsWith('step-'))step=Number(key.slice(5));
+ else return;
+ render();
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-action]');if(!b)return;
+ const k=b.dataset.action;
+ act(k);
+ if(e.detail===0 && !$('#modal').open && !b.isConnected){
+   const focus=document.querySelector('[data-action="'+k+'"]')||$('nav [aria-current]');
+   if(focus)focus.focus({preventScroll:true});
+ }
+});
+$('#modal').addEventListener('click',e=>{
+ const m=$('#modal'),r=m.getBoundingClientRect();
+ if(e.target===m&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))m.close();
+});
+window.addEventListener('resize',tree);
+document.fonts.ready.then(tree);
+render();
+</script>
+</body>
+</html>

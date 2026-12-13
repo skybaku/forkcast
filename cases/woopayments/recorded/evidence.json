@@ -1,0 +1,1014 @@
+{
+  "schema": 3,
+  "catalog": {
+    "api": "https://api.github.com/repos/Automattic/woocommerce-payments/releases",
+    "start": "2024-07-15T00:00:00Z",
+    "end": "2024-07-31T23:59:59Z",
+    "releases": [
+      {
+        "id": 165470930,
+        "tag": "8.0.0-test-1",
+        "publishedAt": "2024-07-15T14:45:35Z",
+        "prerelease": true,
+        "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0-test-1",
+        "archive": {
+          "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0-test-1/woocommerce-payments.zip",
+          "size": 5714080
+        }
+      },
+      {
+        "id": 166032264,
+        "tag": "7.9.2",
+        "publishedAt": "2024-07-18T12:04:43Z",
+        "prerelease": false,
+        "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/7.9.2",
+        "archive": {
+          "url": "https://github.com/Automattic/woocommerce-payments/releases/download/7.9.2/woocommerce-payments.zip",
+          "size": 5701178
+        }
+      },
+      {
+        "id": 166416036,
+        "tag": "i18n-20240721",
+        "publishedAt": "2024-07-21T20:06:46Z",
+        "prerelease": true,
+        "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/i18n-20240721",
+        "archive": {
+          "url": "https://github.com/Automattic/woocommerce-payments/releases/download/i18n-20240721/woocommerce-payments.zip",
+          "size": 5787723
+        }
+      },
+      {
+        "id": 166534151,
+        "tag": "8.0.0-test-2",
+        "publishedAt": "2024-07-22T14:53:59Z",
+        "prerelease": true,
+        "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0-test-2",
+        "archive": {
+          "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0-test-2/woocommerce-payments.zip",
+          "size": 5788540
+        }
+      },
+      {
+        "id": 167550660,
+        "tag": "i18n-20240728",
+        "publishedAt": "2024-07-28T20:06:36Z",
+        "prerelease": true,
+        "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/i18n-20240728",
+        "archive": {
+          "url": "https://github.com/Automattic/woocommerce-payments/releases/download/i18n-20240728/woocommerce-payments.zip",
+          "size": 5800967
+        }
+      },
+      {
+        "id": 167711925,
+        "tag": "8.0.0-test-3",
+        "publishedAt": "2024-07-29T18:37:48Z",
+        "prerelease": true,
+        "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0-test-3",
+        "archive": {
+          "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0-test-3/woocommerce-payments.zip",
+          "size": 5802712
+        }
+      },
+      {
+        "id": 168025993,
+        "tag": "8.0.0",
+        "publishedAt": "2024-07-31T11:45:32Z",
+        "prerelease": false,
+        "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0",
+        "archive": {
+          "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0/woocommerce-payments.zip",
+          "size": 5802634
+        }
+      },
+      {
+        "id": 168086743,
+        "tag": "8.0.1",
+        "publishedAt": "2024-07-31T16:51:20Z",
+        "prerelease": false,
+        "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.1",
+        "archive": {
+          "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.1/woocommerce-payments.zip",
+          "size": 5802496
+        }
+      }
+    ]
+  },
+  "goal": {
+    "plugin": "WooPayments",
+    "series": "8.0",
+    "keep": [
+      "woocommerce",
+      "paypal"
+    ],
+    "asOf": "2024-07-31T17:00:00Z",
+    "earlier": "2024-07-31T12:00:00Z",
+    "diagnoseFirstRelease": true
+  },
+  "plannerSha256": "9c22442108fae173e24b1dd8af9a09b26b5d888e1bfee5edb0f105efd5c7f1e5",
+  "runnerSha256": "5863a4139fcb0b255c167f852e3bce31ca9cd3c7ab58ccd4ea281d311c717c05",
+  "runId": "fc-wp-20261213092243-03053",
+  "startedAt": "2026-12-13T09:22:43.949Z",
+  "region": "aws-us-east-1",
+  "provider": "Archil",
+  "image": "node:24-bookworm",
+  "inputs": {
+    "wp": {
+      "url": "https://codeload.github.com/WordPress/WordPress/tar.gz/741a7869fd77a0f979a2116ae87b1413a0e62fb1",
+      "name": "wordpress-6.6.1.tar.gz",
+      "size": 44499723,
+      "sha256": "2a3ec2099d53f853d09281c8f97c6e5747de973ac20aaa6c0469389516602497"
+    },
+    "wc": {
+      "url": "https://github.com/woocommerce/woocommerce/releases/download/9.1.4/woocommerce.zip",
+      "name": "wc-9.1.4.zip",
+      "size": 21111485,
+      "sha256": "e3ae3202e6196309a5d5c76863ecf67ec81928a0143cea30711b4bba9cbc1cff"
+    },
+    "paypal": {
+      "url": "https://github.com/woocommerce/woocommerce-paypal-payments/releases/download/2.8.2/woocommerce-paypal-payments.zip",
+      "name": "ppcp-2.8.2.zip",
+      "size": 4661945,
+      "sha256": "975b305889df54e68bed451ffdd0a494e6b8ba96b32cb69ceea507a7f56269a7"
+    },
+    "woo-7.9.2": {
+      "url": "https://github.com/Automattic/woocommerce-payments/releases/download/7.9.2/woocommerce-payments.zip",
+      "name": "wcpay-7.9.2.zip",
+      "size": 5701178,
+      "sha256": "6e77f9a98cc30626fac22577dce72e00b4481614b126799ed9679e6ecbfcb644"
+    },
+    "woo-8.0.0": {
+      "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0/woocommerce-payments.zip",
+      "name": "wcpay-8.0.0.zip",
+      "size": 5802634,
+      "sha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60"
+    },
+    "woo-8.0.1": {
+      "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.1/woocommerce-payments.zip",
+      "name": "wcpay-8.0.1.zip",
+      "size": 5802496,
+      "sha256": "8074ee9e12b309a26c10f72ef7b379900bd9c0e1b896804eb7fd23cae8a45ef9"
+    }
+  },
+  "recipe": {
+    "sources.json": "25ee30bb442fda7b9c4024a759c8867a14925ae6bad808893af6d2048606c87a",
+    "fetch.py": "c60178856a2239abcf2433c1948fb2ef12785859baf35431c37150c212257ac7",
+    "wp-config.php": "504bd80dd8b9321273f6a64e63cb62462c8cacfc594a57f53fc717b538d37318",
+    "site.php": "a33ce61505f1651365bda633aa99f0082917a097ede15f285caeb0ae62acf06d",
+    "provision.sh": "ae1f14e04cd7b7aa68f4365c2b6396b509f910726296705427ab5f640a05e96c",
+    "lab.py": "e6387a7be55ccb7862d47516e8e035f5987d407aebd183448e2690da3c9ff0cb"
+  },
+  "events": [
+    {
+      "ms": 2,
+      "event": "create",
+      "runId": "fc-wp-20261213092243-03053",
+      "region": "aws-us-east-1"
+    },
+    {
+      "ms": 7994,
+      "event": "provision"
+    },
+    {
+      "ms": 28974,
+      "event": "package-install-finished"
+    },
+    {
+      "ms": 35125,
+      "event": "archives-verified",
+      "count": 6,
+      "egress": "deny"
+    },
+    {
+      "ms": 62241,
+      "event": "measured",
+      "name": "baseline",
+      "version": "7.9.2",
+      "paypal": true,
+      "status": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "pass": 5,
+      "fatal": false,
+      "initialFingerprint": null
+    },
+    {
+      "ms": 62585,
+      "event": "planned",
+      "from": "7.9.2",
+      "series": "8.0",
+      "releases": [
+        "8.0.0",
+        "8.0.1"
+      ],
+      "branches": [
+        [
+          "f1",
+          "8.0.0",
+          "keep"
+        ],
+        [
+          "f2",
+          "8.0.0",
+          "off"
+        ],
+        [
+          "f3",
+          "8.0.1",
+          "keep"
+        ]
+      ]
+    },
+    {
+      "ms": 65746,
+      "event": "checkpoint",
+      "fingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684"
+    },
+    {
+      "ms": 68609,
+      "event": "fork",
+      "step": "f1",
+      "source": "base",
+      "readyMs": 2633,
+      "egress": "deny"
+    },
+    {
+      "ms": 68775,
+      "event": "fork",
+      "step": "f2",
+      "source": "base",
+      "readyMs": 2822,
+      "egress": "deny"
+    },
+    {
+      "ms": 69510,
+      "event": "fork",
+      "step": "f3",
+      "source": "base",
+      "readyMs": 3512,
+      "egress": "deny"
+    },
+    {
+      "ms": 75513,
+      "event": "measured",
+      "name": "f1",
+      "version": "8.0.0",
+      "paypal": true,
+      "status": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "pass": 0,
+      "fatal": true,
+      "initialFingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684"
+    },
+    {
+      "ms": 76327,
+      "event": "measured",
+      "name": "f3",
+      "version": "8.0.1",
+      "paypal": true,
+      "status": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "pass": 5,
+      "fatal": false,
+      "initialFingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684"
+    },
+    {
+      "ms": 76924,
+      "event": "measured",
+      "name": "f2",
+      "version": "8.0.0",
+      "paypal": false,
+      "status": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "pass": 5,
+      "fatal": false,
+      "initialFingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684"
+    },
+    {
+      "ms": 86322,
+      "event": "measured",
+      "name": "source",
+      "version": "7.9.2",
+      "paypal": true,
+      "status": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "pass": 5,
+      "fatal": false,
+      "initialFingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684"
+    },
+    {
+      "ms": 87290,
+      "event": "decision",
+      "early": "wait",
+      "latest": "review",
+      "selection": "f3",
+      "sourceOK": true
+    },
+    {
+      "ms": 87290,
+      "event": "finished"
+    },
+    {
+      "ms": 88418,
+      "event": "cleanup",
+      "owned": 4,
+      "remaining": 0
+    }
+  ],
+  "forks": {
+    "f1": {
+      "source": "base",
+      "readyMs": 2633,
+      "egress": "deny"
+    },
+    "f2": {
+      "source": "base",
+      "readyMs": 2822,
+      "egress": "deny"
+    },
+    "f3": {
+      "source": "base",
+      "readyMs": 3512,
+      "egress": "deny"
+    }
+  },
+  "results": {
+    "baseline": {
+      "name": "baseline",
+      "initialFingerprint": null,
+      "plugins": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": true
+        },
+        "woopayments": {
+          "version": "7.9.2",
+          "active": true
+        }
+      },
+      "pluginsAfter": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": true
+        },
+        "woopayments": {
+          "version": "7.9.2",
+          "active": true
+        }
+      },
+      "archiveSha256": "6e77f9a98cc30626fac22577dce72e00b4481614b126799ed9679e6ecbfcb644",
+      "requests": [
+        {
+          "check": "home",
+          "path": "/",
+          "status": 200,
+          "passed": true,
+          "detail": "Shop",
+          "bytes": 96230,
+          "responseSha256": "dcac74ce7ebb1e72cc387d1f83866ce743e80706cd5089fb39d452987d885739"
+        },
+        {
+          "check": "product",
+          "path": "/?product=beanie",
+          "status": 200,
+          "passed": true,
+          "detail": "Beanie · woo-beanie · Add to cart",
+          "bytes": 111432,
+          "responseSha256": "1732779e292a600347857f0c7eca42ed4c422ef1a710dbc98b88e4efd3585109"
+        },
+        {
+          "check": "catalog",
+          "path": "/?rest_route=/wc/store/v1/products&sku=woo-beanie",
+          "status": 200,
+          "passed": true,
+          "detail": [
+            [
+              "woo-beanie",
+              "1800",
+              "USD"
+            ]
+          ],
+          "bytes": 2136,
+          "responseSha256": "c390ae50c5b9ba446c65ba6e86c562d7e56df451513a8a62e2ef5203225bb413"
+        },
+        {
+          "check": "add",
+          "path": "/?product=beanie&add-to-cart=11",
+          "status": 200,
+          "passed": true,
+          "detail": "Beanie has been added to your cart.",
+          "bytes": 119908,
+          "responseSha256": "d558224d9fd602fb9354557fdd9aa6ee534ed5da0e04b439700e6ea1e26a05ca"
+        },
+        {
+          "check": "cart",
+          "path": "/?rest_route=/wc/store/v1/cart",
+          "status": 200,
+          "passed": true,
+          "detail": {
+            "contents": [
+              [
+                "woo-beanie",
+                1
+              ]
+            ],
+            "minorUnits": "1800",
+            "currency": "USD"
+          },
+          "bytes": 2894,
+          "responseSha256": "2352e9ae439fcf18f51f9483fba74486c116ccbde33718a4d620bdbadf3b4910"
+        }
+      ],
+      "fatal": false,
+      "matchedFatal": null,
+      "captureSha256": "007b4669864df93c2f2cbc8a751a2dd6410c4fb7e0e27b493404fb120436cbb4",
+      "cartCaptureSha256": "322f74aba26b2b379466c0f0c2e395c87df1a004446fa6b421d2069cdaaf0cf3",
+      "ms": 2112
+    },
+    "f1": {
+      "name": "f1",
+      "initialFingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684",
+      "plugins": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": true
+        },
+        "woopayments": {
+          "version": "8.0.0",
+          "active": true
+        }
+      },
+      "pluginsAfter": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": true
+        },
+        "woopayments": {
+          "version": "8.0.0",
+          "active": true
+        }
+      },
+      "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+      "requests": [
+        {
+          "check": "home",
+          "path": "/",
+          "status": 500,
+          "passed": false,
+          "detail": "There has been a critical error on this website.",
+          "bytes": 2611,
+          "responseSha256": "f1fd7bf3e61afacfeb8d3fb8e3b6dbe495d17d316db076b7039a7934c448eb33"
+        },
+        {
+          "check": "product",
+          "path": "/?product=beanie",
+          "status": 500,
+          "passed": false,
+          "detail": "There has been a critical error on this website.",
+          "bytes": 2611,
+          "responseSha256": "f1fd7bf3e61afacfeb8d3fb8e3b6dbe495d17d316db076b7039a7934c448eb33"
+        },
+        {
+          "check": "catalog",
+          "path": "/?rest_route=/wc/store/v1/products&sku=woo-beanie",
+          "status": 500,
+          "passed": false,
+          "detail": "There has been a critical error on this website.",
+          "bytes": 2611,
+          "responseSha256": "f1fd7bf3e61afacfeb8d3fb8e3b6dbe495d17d316db076b7039a7934c448eb33"
+        },
+        {
+          "check": "add",
+          "path": "/?product=beanie&add-to-cart=11",
+          "status": 500,
+          "passed": false,
+          "detail": "There has been a critical error on this website.",
+          "bytes": 2611,
+          "responseSha256": "f1fd7bf3e61afacfeb8d3fb8e3b6dbe495d17d316db076b7039a7934c448eb33"
+        },
+        {
+          "check": "cart",
+          "path": "/?rest_route=/wc/store/v1/cart",
+          "status": 500,
+          "passed": false,
+          "detail": "There has been a critical error on this website.",
+          "bytes": 2611,
+          "responseSha256": "f1fd7bf3e61afacfeb8d3fb8e3b6dbe495d17d316db076b7039a7934c448eb33"
+        }
+      ],
+      "fatal": true,
+      "matchedFatal": "PHP Fatal error:  Uncaught Error: Call to undefined function WooCommerce\\PayPalCommerce\\Blocks\\wc_terms_and_conditions_page_id() in /lab/site/wp-content/plugins/woocommerce-paypal-payments/modules/ppcp-blocks/extensions.php:47",
+      "captureSha256": "31a050483b1e86925e805b3b58b810b066b994b35cef810805eac879af4bc76e",
+      "cartCaptureSha256": null,
+      "ms": 2073
+    },
+    "f3": {
+      "name": "f3",
+      "initialFingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684",
+      "plugins": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": true
+        },
+        "woopayments": {
+          "version": "8.0.1",
+          "active": true
+        }
+      },
+      "pluginsAfter": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": true
+        },
+        "woopayments": {
+          "version": "8.0.1",
+          "active": true
+        }
+      },
+      "archiveSha256": "8074ee9e12b309a26c10f72ef7b379900bd9c0e1b896804eb7fd23cae8a45ef9",
+      "requests": [
+        {
+          "check": "home",
+          "path": "/",
+          "status": 200,
+          "passed": true,
+          "detail": "Shop",
+          "bytes": 96230,
+          "responseSha256": "1a494d461f857751a646c9520b214e8003a7d514f071a8f70127d27df24db728"
+        },
+        {
+          "check": "product",
+          "path": "/?product=beanie",
+          "status": 200,
+          "passed": true,
+          "detail": "Beanie · woo-beanie · Add to cart",
+          "bytes": 111432,
+          "responseSha256": "83e1a67f2d7861184028c445eb8dc8dcf0bc9a14b8ca4d7ed379f2f9f2c25ba4"
+        },
+        {
+          "check": "catalog",
+          "path": "/?rest_route=/wc/store/v1/products&sku=woo-beanie",
+          "status": 200,
+          "passed": true,
+          "detail": [
+            [
+              "woo-beanie",
+              "1800",
+              "USD"
+            ]
+          ],
+          "bytes": 2136,
+          "responseSha256": "c390ae50c5b9ba446c65ba6e86c562d7e56df451513a8a62e2ef5203225bb413"
+        },
+        {
+          "check": "add",
+          "path": "/?product=beanie&add-to-cart=11",
+          "status": 200,
+          "passed": true,
+          "detail": "Beanie has been added to your cart.",
+          "bytes": 119908,
+          "responseSha256": "ff5780c7580b7d03a38e464e92553540b8da931595c1efb0c069752abdf46e68"
+        },
+        {
+          "check": "cart",
+          "path": "/?rest_route=/wc/store/v1/cart",
+          "status": 200,
+          "passed": true,
+          "detail": {
+            "contents": [
+              [
+                "woo-beanie",
+                1
+              ]
+            ],
+            "minorUnits": "1800",
+            "currency": "USD"
+          },
+          "bytes": 2894,
+          "responseSha256": "2352e9ae439fcf18f51f9483fba74486c116ccbde33718a4d620bdbadf3b4910"
+        }
+      ],
+      "fatal": false,
+      "matchedFatal": null,
+      "captureSha256": "993e74da7cabb3aeb4a0d5a36c88baad7229422c862234169fe2519fb76c1b3b",
+      "cartCaptureSha256": "1c1db6dd5757be48af1a31554f546fb2a42d977c982457107314848ec848f737",
+      "ms": 2863
+    },
+    "f2": {
+      "name": "f2",
+      "initialFingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684",
+      "plugins": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": false
+        },
+        "woopayments": {
+          "version": "8.0.0",
+          "active": true
+        }
+      },
+      "pluginsAfter": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": false
+        },
+        "woopayments": {
+          "version": "8.0.0",
+          "active": true
+        }
+      },
+      "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+      "requests": [
+        {
+          "check": "home",
+          "path": "/",
+          "status": 200,
+          "passed": true,
+          "detail": "Shop",
+          "bytes": 95431,
+          "responseSha256": "83c75808117ec542064d44fcc71a82230908d655ba9f0c6aa89d413598fd31d0"
+        },
+        {
+          "check": "product",
+          "path": "/?product=beanie",
+          "status": 200,
+          "passed": true,
+          "detail": "Beanie · woo-beanie · Add to cart",
+          "bytes": 110633,
+          "responseSha256": "06db66a84d02d2309b618362a2c6bd3f46b851e703d513220742392fa26c6ae4"
+        },
+        {
+          "check": "catalog",
+          "path": "/?rest_route=/wc/store/v1/products&sku=woo-beanie",
+          "status": 200,
+          "passed": true,
+          "detail": [
+            [
+              "woo-beanie",
+              "1800",
+              "USD"
+            ]
+          ],
+          "bytes": 2136,
+          "responseSha256": "c390ae50c5b9ba446c65ba6e86c562d7e56df451513a8a62e2ef5203225bb413"
+        },
+        {
+          "check": "add",
+          "path": "/?product=beanie&add-to-cart=11",
+          "status": 200,
+          "passed": true,
+          "detail": "Beanie has been added to your cart.",
+          "bytes": 119109,
+          "responseSha256": "cd02aeedb0b3ec21a7620baba617facfbf46f8cb99a521892b2e4b332d49acef"
+        },
+        {
+          "check": "cart",
+          "path": "/?rest_route=/wc/store/v1/cart",
+          "status": 200,
+          "passed": true,
+          "detail": {
+            "contents": [
+              [
+                "woo-beanie",
+                1
+              ]
+            ],
+            "minorUnits": "1800",
+            "currency": "USD"
+          },
+          "bytes": 2894,
+          "responseSha256": "2352e9ae439fcf18f51f9483fba74486c116ccbde33718a4d620bdbadf3b4910"
+        }
+      ],
+      "fatal": false,
+      "matchedFatal": null,
+      "captureSha256": "993e74da7cabb3aeb4a0d5a36c88baad7229422c862234169fe2519fb76c1b3b",
+      "cartCaptureSha256": "1c1db6dd5757be48af1a31554f546fb2a42d977c982457107314848ec848f737",
+      "ms": 2860
+    },
+    "source": {
+      "name": "source",
+      "initialFingerprint": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684",
+      "plugins": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": true
+        },
+        "woopayments": {
+          "version": "7.9.2",
+          "active": true
+        }
+      },
+      "pluginsAfter": {
+        "woocommerce": {
+          "version": "9.1.4",
+          "active": true
+        },
+        "paypal": {
+          "version": "2.8.2",
+          "active": true
+        },
+        "woopayments": {
+          "version": "7.9.2",
+          "active": true
+        }
+      },
+      "archiveSha256": "6e77f9a98cc30626fac22577dce72e00b4481614b126799ed9679e6ecbfcb644",
+      "requests": [
+        {
+          "check": "home",
+          "path": "/",
+          "status": 200,
+          "passed": true,
+          "detail": "Shop",
+          "bytes": 96230,
+          "responseSha256": "fbcc74fc393dd1debee69bb172837573cc328d8d338a9d403362348ff8385d06"
+        },
+        {
+          "check": "product",
+          "path": "/?product=beanie",
+          "status": 200,
+          "passed": true,
+          "detail": "Beanie · woo-beanie · Add to cart",
+          "bytes": 111432,
+          "responseSha256": "28afc38d3cb62e9ec50b871a6325ab9baf48cf9da3483aef334f8e3f78937429"
+        },
+        {
+          "check": "catalog",
+          "path": "/?rest_route=/wc/store/v1/products&sku=woo-beanie",
+          "status": 200,
+          "passed": true,
+          "detail": [
+            [
+              "woo-beanie",
+              "1800",
+              "USD"
+            ]
+          ],
+          "bytes": 2136,
+          "responseSha256": "c390ae50c5b9ba446c65ba6e86c562d7e56df451513a8a62e2ef5203225bb413"
+        },
+        {
+          "check": "add",
+          "path": "/?product=beanie&add-to-cart=11",
+          "status": 200,
+          "passed": true,
+          "detail": "Beanie has been added to your cart.",
+          "bytes": 119908,
+          "responseSha256": "6c7750ed3772df430b18fed1beba0e3f725969d64dbaf022a019c4a9c824c760"
+        },
+        {
+          "check": "cart",
+          "path": "/?rest_route=/wc/store/v1/cart",
+          "status": 200,
+          "passed": true,
+          "detail": {
+            "contents": [
+              [
+                "woo-beanie",
+                1
+              ]
+            ],
+            "minorUnits": "1800",
+            "currency": "USD"
+          },
+          "bytes": 2894,
+          "responseSha256": "2352e9ae439fcf18f51f9483fba74486c116ccbde33718a4d620bdbadf3b4910"
+        }
+      ],
+      "fatal": false,
+      "matchedFatal": null,
+      "captureSha256": "ba2107b486fc4d8e498d2505dd258f3c32f7b690aee56a1cb8d701d13fcd4266",
+      "cartCaptureSha256": "322f74aba26b2b379466c0f0c2e395c87df1a004446fa6b421d2069cdaaf0cf3",
+      "ms": 3442
+    }
+  },
+  "imageDigest": "sha256:ec66df57626c5ee7ebf4a44f856e22379572a20f89bdbef9f2fddb681fcc3eeb",
+  "egress": "deny",
+  "runtime": {
+    "wordpress": "6.6.1",
+    "woocommerce": "9.1.4",
+    "php": "8.2.36",
+    "database": "10.11.19-MariaDB-0+deb12u1",
+    "browser": "Chromium 156.0.8078.149"
+  },
+  "snapshot": "bd767375a7649d2fe3198bf9e9cb1141de8b3a72c52886b249feea830c8ed684",
+  "plan": {
+    "asOf": "2024-07-31T17:00:00Z",
+    "current": "7.9.2",
+    "releases": [
+      "8.0.0",
+      "8.0.1"
+    ],
+    "trials": [
+      {
+        "id": "f1",
+        "role": "upgrade",
+        "from": "7.9.2",
+        "to": "8.0.0",
+        "paypal": "keep",
+        "publishedAt": "2024-07-31T11:45:32Z",
+        "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60"
+      },
+      {
+        "id": "f2",
+        "role": "control",
+        "from": "7.9.2",
+        "to": "8.0.0",
+        "paypal": "off",
+        "publishedAt": "2024-07-31T11:45:32Z",
+        "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60"
+      },
+      {
+        "id": "f3",
+        "role": "upgrade",
+        "from": "7.9.2",
+        "to": "8.0.1",
+        "paypal": "keep",
+        "publishedAt": "2024-07-31T16:51:20Z",
+        "archiveSha256": "8074ee9e12b309a26c10f72ef7b379900bd9c0e1b896804eb7fd23cae8a45ef9"
+      }
+    ]
+  },
+  "sourceEgress": "deny",
+  "decisions": {
+    "early": {
+      "runId": "fc-wp-20261213092243-03053",
+      "asOf": "2024-07-31T12:00:00Z",
+      "scope": "historical-replay",
+      "current": "7.9.2",
+      "target": "8.0.x",
+      "keep": [
+        "woocommerce",
+        "paypal"
+      ],
+      "sourceOK": true,
+      "options": [
+        {
+          "id": "f1",
+          "role": "upgrade",
+          "from": "7.9.2",
+          "to": "8.0.0",
+          "paypal": "keep",
+          "publishedAt": "2024-07-31T11:45:32Z",
+          "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+          "passes": 0,
+          "reasons": [
+            "store"
+          ],
+          "eligible": false
+        },
+        {
+          "id": "f2",
+          "role": "control",
+          "from": "7.9.2",
+          "to": "8.0.0",
+          "paypal": "off",
+          "publishedAt": "2024-07-31T11:45:32Z",
+          "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+          "passes": 5,
+          "reasons": [
+            "control",
+            "paypal"
+          ],
+          "eligible": false
+        }
+      ],
+      "action": "wait",
+      "selected": null,
+      "targetVersion": null,
+      "changes": [],
+      "applied": false
+    },
+    "latest": {
+      "runId": "fc-wp-20261213092243-03053",
+      "asOf": "2024-07-31T17:00:00Z",
+      "scope": "historical-replay",
+      "current": "7.9.2",
+      "target": "8.0.x",
+      "keep": [
+        "woocommerce",
+        "paypal"
+      ],
+      "sourceOK": true,
+      "options": [
+        {
+          "id": "f1",
+          "role": "upgrade",
+          "from": "7.9.2",
+          "to": "8.0.0",
+          "paypal": "keep",
+          "publishedAt": "2024-07-31T11:45:32Z",
+          "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+          "passes": 0,
+          "reasons": [
+            "store"
+          ],
+          "eligible": false
+        },
+        {
+          "id": "f2",
+          "role": "control",
+          "from": "7.9.2",
+          "to": "8.0.0",
+          "paypal": "off",
+          "publishedAt": "2024-07-31T11:45:32Z",
+          "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+          "passes": 5,
+          "reasons": [
+            "control",
+            "paypal"
+          ],
+          "eligible": false
+        },
+        {
+          "id": "f3",
+          "role": "upgrade",
+          "from": "7.9.2",
+          "to": "8.0.1",
+          "paypal": "keep",
+          "publishedAt": "2024-07-31T16:51:20Z",
+          "archiveSha256": "8074ee9e12b309a26c10f72ef7b379900bd9c0e1b896804eb7fd23cae8a45ef9",
+          "passes": 5,
+          "reasons": [],
+          "eligible": true
+        }
+      ],
+      "action": "review",
+      "selected": "f3",
+      "targetVersion": "8.0.1",
+      "changes": [
+        {
+          "plugin": "WooPayments",
+          "from": "7.9.2",
+          "to": "8.0.1",
+          "archiveSha256": "8074ee9e12b309a26c10f72ef7b379900bd9c0e1b896804eb7fd23cae8a45ef9"
+        }
+      ],
+      "applied": false
+    }
+  },
+  "elapsedMs": 87290,
+  "remaining": 0
+}

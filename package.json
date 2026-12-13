@@ -1,0 +1,21 @@
+{
+  "name": "forkcast-upgrade",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find a WooPayments upgrade that keeps PayPal active using parallel Archil sandbox forks.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test cases/woopayments/verify.test.mjs",
+    "woo:replay": "node cases/woopayments/replay.mjs",
+    "woo:live": "node --env-file-if-exists=.env cases/woopayments/live.mjs",
+    "woo:check": "node --test cases/woopayments/verify.test.mjs",
+    "woo:decide": "node cases/woopayments/decision.mjs"
+  },
+  "dependencies": {
+    "disk": "1.20.0"
+  },
+  "engines": {
+    "node": ">=24.22.0"
+  }
+}

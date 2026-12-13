@@ -1,0 +1,38 @@
+{
+  "wp": {
+    "url": "https://codeload.github.com/WordPress/WordPress/tar.gz/741a7869fd77a0f979a2116ae87b1413a0e62fb1",
+    "name": "wordpress-6.6.1.tar.gz",
+    "size": 44499723,
+    "sha256": "2a3ec2099d53f853d09281c8f97c6e5747de973ac20aaa6c0469389516602497"
+  },
+  "wc": {
+    "url": "https://github.com/woocommerce/woocommerce/releases/download/9.1.4/woocommerce.zip",
+    "name": "wc-9.1.4.zip",
+    "size": 21111485,
+    "sha256": "e3ae3202e6196309a5d5c76863ecf67ec81928a0143cea30711b4bba9cbc1cff"
+  },
+  "paypal": {
+    "url": "https://github.com/woocommerce/woocommerce-paypal-payments/releases/download/2.8.2/woocommerce-paypal-payments.zip",
+    "name": "ppcp-2.8.2.zip",
+    "size": 4661945,
+    "sha256": "975b305889df54e68bed451ffdd0a494e6b8ba96b32cb69ceea507a7f56269a7"
+  },
+  "woo-7.9.2": {
+    "url": "https://github.com/Automattic/woocommerce-payments/releases/download/7.9.2/woocommerce-payments.zip",
+    "name": "wcpay-7.9.2.zip",
+    "size": 5701178,
+    "sha256": "6e77f9a98cc30626fac22577dce72e00b4481614b126799ed9679e6ecbfcb644"
+  },
+  "woo-8.0.0": {
+    "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0/woocommerce-payments.zip",
+    "name": "wcpay-8.0.0.zip",
+    "size": 5802634,
+    "sha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60"
+  },
+  "woo-8.0.1": {
+    "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.1/woocommerce-payments.zip",
+    "name": "wcpay-8.0.1.zip",
+    "size": 5802496,
+    "sha256": "8074ee9e12b309a26c10f72ef7b379900bd9c0e1b896804eb7fd23cae8a45ef9"
+  }
+}

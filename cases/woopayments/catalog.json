@@ -1,0 +1,95 @@
+{
+  "api": "https://api.github.com/repos/Automattic/woocommerce-payments/releases",
+  "start": "2024-07-15T00:00:00Z",
+  "end": "2024-07-31T23:59:59Z",
+  "releases": [
+    {
+      "id": 165470930,
+      "tag": "8.0.0-test-1",
+      "publishedAt": "2024-07-15T14:45:35Z",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0-test-1",
+      "archive": {
+        "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0-test-1/woocommerce-payments.zip",
+        "size": 5714080
+      }
+    },
+    {
+      "id": 166032264,
+      "tag": "7.9.2",
+      "publishedAt": "2024-07-18T12:04:43Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/7.9.2",
+      "archive": {
+        "url": "https://github.com/Automattic/woocommerce-payments/releases/download/7.9.2/woocommerce-payments.zip",
+        "size": 5701178
+      }
+    },
+    {
+      "id": 166416036,
+      "tag": "i18n-20240721",
+      "publishedAt": "2024-07-21T20:06:46Z",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/i18n-20240721",
+      "archive": {
+        "url": "https://github.com/Automattic/woocommerce-payments/releases/download/i18n-20240721/woocommerce-payments.zip",
+        "size": 5787723
+      }
+    },
+    {
+      "id": 166534151,
+      "tag": "8.0.0-test-2",
+      "publishedAt": "2024-07-22T14:53:59Z",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0-test-2",
+      "archive": {
+        "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0-test-2/woocommerce-payments.zip",
+        "size": 5788540
+      }
+    },
+    {
+      "id": 167550660,
+      "tag": "i18n-20240728",
+      "publishedAt": "2024-07-28T20:06:36Z",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/i18n-20240728",
+      "archive": {
+        "url": "https://github.com/Automattic/woocommerce-payments/releases/download/i18n-20240728/woocommerce-payments.zip",
+        "size": 5800967
+      }
+    },
+    {
+      "id": 167711925,
+      "tag": "8.0.0-test-3",
+      "publishedAt": "2024-07-29T18:37:48Z",
+      "prerelease": true,
+      "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0-test-3",
+      "archive": {
+        "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0-test-3/woocommerce-payments.zip",
+        "size": 5802712
+      }
+    },
+    {
+      "id": 168025993,
+      "tag": "8.0.0",
+      "publishedAt": "2024-07-31T11:45:32Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0",
+      "archive": {
+        "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.0/woocommerce-payments.zip",
+        "size": 5802634
+      }
+    },
+    {
+      "id": 168086743,
+      "tag": "8.0.1",
+      "publishedAt": "2024-07-31T16:51:20Z",
+      "prerelease": false,
+      "releaseUrl": "https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.1",
+      "archive": {
+        "url": "https://github.com/Automattic/woocommerce-payments/releases/download/8.0.1/woocommerce-payments.zip",
+        "size": 5802496
+      }
+    }
+  ]
+}

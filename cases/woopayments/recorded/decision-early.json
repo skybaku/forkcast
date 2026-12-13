@@ -1,0 +1,48 @@
+{
+  "runId": "fc-wp-20261213092243-03053",
+  "asOf": "2024-07-31T12:00:00Z",
+  "scope": "historical-replay",
+  "current": "7.9.2",
+  "target": "8.0.x",
+  "keep": [
+    "woocommerce",
+    "paypal"
+  ],
+  "sourceOK": true,
+  "options": [
+    {
+      "id": "f1",
+      "role": "upgrade",
+      "from": "7.9.2",
+      "to": "8.0.0",
+      "paypal": "keep",
+      "publishedAt": "2024-07-31T11:45:32Z",
+      "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+      "passes": 0,
+      "reasons": [
+        "store"
+      ],
+      "eligible": false
+    },
+    {
+      "id": "f2",
+      "role": "control",
+      "from": "7.9.2",
+      "to": "8.0.0",
+      "paypal": "off",
+      "publishedAt": "2024-07-31T11:45:32Z",
+      "archiveSha256": "de29bfc6d65316a052ee172d200e48407d1a0714ec182047d747a360bfabbe60",
+      "passes": 5,
+      "reasons": [
+        "control",
+        "paypal"
+      ],
+      "eligible": false
+    }
+  ],
+  "action": "wait",
+  "selected": null,
+  "targetVersion": null,
+  "changes": [],
+  "applied": false
+}
