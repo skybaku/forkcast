@@ -3,6 +3,7 @@ runs/
 .env
 .env.*
 Forkcast-Upgrade-*.html
+!/demo/Forkcast-Upgrade-EN.html
 *.log
 __pycache__/
 *.diff

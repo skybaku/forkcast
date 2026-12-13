@@ -1,43 +1,47 @@
-# Forkcast · Can we upgrade WooPayments and keep PayPal?
+# Forkcast · Find the right upgrade
 
-[Recorded run](cases/woopayments/recorded/evidence.json) · [Public incident #9195](https://github.com/Automattic/woocommerce-payments/issues/9195) · [Archil Holiday Hackathon](https://archil.com/holiday-hackathon)
+Forkcast tests upgrade paths on isolated copies of a working store. It recommends a change for review only when the store still works and the plugins you need stay active. If no path qualifies, it tells you to wait. **The original stays untouched.**
 
-A store works on WooPayments 7.9.2. Its owner wants to move to the 8.0 series, keep PayPal Payments active and let shoppers browse and add items to their cart. **Which direct upgrade meets all three goals?**
+[Download the interactive demo and source](https://github.com/skybaku/forkcast/archive/refs/heads/main.zip) · [Run evidence](cases/woopayments/recorded/evidence.json) · [Archil Holiday Hackathon](https://archil.com/holiday-hackathon)
 
-Forkcast finds candidate releases, tries each on a separate [Archil](https://archil.com) sandbox fork and returns a plan for review. It can also advise waiting. A plan never changes a live store.
+## Try the demo in a browser
 
-![Three parallel trials from 7.9.2. Only the direct upgrade to 8.0.1 passed all five checks with PayPal active.](cases/woopayments/visuals/Paths-EN.png)
+1. Extract the ZIP and open `demo/Forkcast-Upgrade-EN.html`. The replay works offline without an account, an API key or Node.js.
+2. Choose **Find upgrade paths**, then **View parallel checks**. Inspect each trial to see what passed and what broke.
+3. Open **View decision** and compare the two carts. Select **What about 12:00?** to see why the answer changed that afternoon. You can export either decision.
 
-## The answer changed during July 31, 2024
+The replay uses a recorded [Archil](https://archil.com) run. The [case guide](cases/woopayments/README.md) explains how to run a new experiment with Archil credits.
 
-- **12:00 UTC · Stay on 7.9.2.** [8.0.0](https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.0) was published at 11:45 UTC. With PayPal active, every request returned HTTP 500. With PayPal disabled, all five checks passed, but the store lost a required plugin. [Inspect the noon decision](cases/woopayments/recorded/decision-early.json).
-- **17:00 UTC · Review the direct upgrade from 7.9.2 to 8.0.1.** [8.0.1](https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.1) appeared at 16:51 UTC. It passed the same five checks with PayPal Payments 2.8.2 and WooCommerce 9.1.4 still enabled. Only WooPayments would change. [Inspect the proposed change](cases/woopayments/recorded/decision-latest.json).
+## Can this store upgrade and keep PayPal?
 
-Both views filter the same Archil recording by the time the official packages became available. The 12:00 view excludes 8.0.1. This is a historical reproduction. Do not use the 2024 releases as upgrade advice for a current store.
+We reproduced [a real WooPayments conflict](https://github.com/Automattic/woocommerce-payments/issues/9195) with the official July 2024 packages and WooCommerce sample data. The starting store ran WooPayments 7.9.2. Its owner wanted an 8.0.x release with PayPal Payments still active.
 
-## Try the recorded case locally
+Forkcast discovered the available releases and used `base.fork()` to run three trials in parallel on Archil. Each copy started with the same files and database. Each had to pass the same five checks covering the shop, product page, catalog price, add-to-cart response and cart contents.
 
-Use Node.js 24.22 or later in the Node 24 line. Run these commands from the repository root. No credentials, network or package installation are needed for the replay.
+![One original store branches into three Archil trials. Only the upgrade to 8.0.1 passes all five checks with PayPal still active.](cases/woopayments/visuals/Paths-EN.png)
+
+| Trial | PayPal | Checks | Decision |
+| --- | --- | --- | --- |
+| [A · 8.0.0](cases/woopayments/recorded/f1.png) | On | 0/5 | All five requests returned HTTP 500. |
+| [B · 8.0.0](cases/woopayments/recorded/f2.png) | Off | 5/5 | Diagnostic control only. Disabling PayPal breaks the owner's requirement. |
+| [C · 8.0.1](cases/woopayments/recorded/f3-cart.png) | On | 5/5 | **Propose 7.9.2 → 8.0.1 for review.** The cart still holds one $18 beanie. |
+
+**Why the time matters.** At [12:00 UTC on July 31](cases/woopayments/recorded/decision-early.json), the only available 8.0.x release was 8.0.0. Forkcast advised waiting. The [8.0.1 release](https://github.com/Automattic/woocommerce-payments/releases/tag/8.0.1) shipped at 16:51 UTC and qualified by [17:00 UTC](cases/woopayments/recorded/decision-latest.json). Both views use the same run filtered by release time.
+
+The [original store](cases/woopayments/recorded/source-cart.png) stayed on 7.9.2 and passed all five checks again. The prototype stops at the cart. We did not import a merchant site, test checkout or payments, or deploy an upgrade. These historical versions are obsolete.
+
+## Verify the result
+
+Use Node.js 24.22 or later in the Node 24 line. The following commands use the checked-in evidence and need no network, credentials or package installation.
 
 ```sh
-npm run woo:check
-npm run woo:replay
-```
-
-Open `Forkcast-Upgrade-EN.html` in a browser. Start at **Current store**, follow **Paths** and **Validation**, then compare carts and export the **Decision**. Select **12:00** to see what was available earlier. The **Evidence** menu downloads the original JSON. The only external links are optional references.
-
-To recompute the decisions from the observations, run either command. Both produce JSON. The second uses the default 17:00 UTC cutoff.
-
-```sh
+npm test
 npm run woo:decide -- --as-of 2024-07-31T12:00:00Z
 npm run woo:decide
+npm run woo:replay -- --out demo
 ```
 
-## Inspect the experiment
-
-Read the [case guide](cases/woopayments/README.md) for the exact storefront checks, release hashes, original screenshots and instructions to reproduce the experiment using Archil credits. The [planner](cases/woopayments/planner.mjs) selects candidates and ranks verified outcomes. The [runner](cases/woopayments/live.mjs) creates the test store, runs the forks and cleans up resources.
-
-The recorded run used official historical releases, WooCommerce sample data and three isolated Archil forks. The original store was still on 7.9.2 and passed all five checks after testing. The checks stop at the cart. No merchant site, checkout or payment was involved.
+The [planner](cases/woopayments/planner.mjs) filters candidate releases and ranks measured outcomes. The [runner](cases/woopayments/live.mjs) creates the sandbox, forks it and cleans up. The [verifier](cases/woopayments/verify.mjs) checks the inputs, fingerprints and screenshots before recomputing the decisions.
 
 ## License
 

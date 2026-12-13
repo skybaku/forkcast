@@ -1,13 +1,25 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempDisposableSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
-import { loadRun, validate, here } from './verify.mjs';
+import { loadRun, validate, here, sha } from './verify.mjs';
 import { decide, discover } from './planner.mjs';
 
 const {record,captures}=loadRun();
 const copy=()=>structuredClone(record);
 const image=n=>captures[n];
+
+test('the downloadable demo matches the verified recording and the current renderer', t => {
+  const out = mkdtempDisposableSync(resolve(tmpdir(), 'forkcast-replay-'));
+  t.after(() => out.remove());
+  execFileSync(process.execPath, [resolve(here, 'replay.mjs'), '--out', out.path]);
+  const filename = 'Forkcast-Upgrade-EN.html';
+  const built = readFileSync(resolve(out.path, filename));
+  const bundled = readFileSync(resolve(here, '../../demo', filename));
+  assert.equal(sha(bundled), sha(built), 'Rebuild the demo with npm run woo:replay -- --out demo');
+});
 
 test('four isolated sandboxes, three sibling trials and a healthy re-tested source',()=>{
   assert.equal(validate(record,image),true);
