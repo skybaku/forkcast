@@ -2,7 +2,7 @@
 
 Forkcast tests upgrade paths on isolated copies of a working store. It recommends a change for review only when the store still works and the plugins you need stay active. If no path qualifies, it tells you to wait. **The original stays untouched.**
 
-[Download the interactive demo and source](https://github.com/skybaku/forkcast/archive/refs/heads/main.zip) · [Run evidence](cases/woopayments/recorded/evidence.json) · [Archil Holiday Hackathon](https://archil.com/holiday-hackathon)
+[60-second demo (MP4)](https://raw.githubusercontent.com/skybaku/forkcast/main/submission/Forkcast.mp4) · [Download the interactive demo and source](https://github.com/skybaku/forkcast/archive/refs/heads/main.zip) · [Run evidence](cases/woopayments/recorded/evidence.json) · [Archil Holiday Hackathon](https://archil.com/holiday-hackathon)
 
 ## Try the demo in a browser
 
@@ -11,6 +11,8 @@ Forkcast tests upgrade paths on isolated copies of a working store. It recommend
 3. Open **View decision** and compare the two carts. Select **What about 12:00?** to see why the answer changed that afternoon. You can export either decision.
 
 The replay uses a recorded [Archil](https://archil.com) run. The [case guide](cases/woopayments/README.md) explains how to run a new experiment with Archil credits.
+
+The [submission folder](submission/) includes the video, English captions, thumbnail and publishing instructions.
 
 ## Can this store upgrade and keep PayPal?
 

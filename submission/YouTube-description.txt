@@ -1,0 +1,29 @@
+Forkcast tests upgrade paths on copies of your store. It checks each path against your requirements, then offers a plan for review. If none qualify, it tells you to wait. You decide what to apply.
+
+In this replay of a July 2024 WooPayments conflict, the store had to keep PayPal active and pass five checks from the shop page to the cart. Forkcast tried three paths in parallel on Archil. Only the direct upgrade from 7.9.2 to 8.0.1 met both requirements. The original store stayed on 7.9.2 and passed the same checks afterward.
+
+At noon UTC on July 31, the qualifying release was still unavailable. It shipped at 16:51 UTC. By 17:00 UTC, Forkcast could recommend it. Both views use the same recorded run, filtered by historical release time.
+
+The demo uses a WooCommerce sample store and historical packages. These versions are obsolete. We checked the shop, product page, catalog price, add-to-cart response and cart contents. We did not test checkout or payments, or deploy an upgrade to a live site.
+
+00:00 How Forkcast finds an upgrade path
+00:10 Candidate versions and three Archil forks
+00:22 Which paths pass the store checks
+00:37 Checking the cart and reviewing the decision
+00:49 How release time changes the recommendation
+
+Try the interactive demo offline
+https://github.com/skybaku/forkcast/archive/refs/heads/main.zip
+Extract the ZIP and open demo/Forkcast-Upgrade-EN.html.
+
+Code and instructions
+https://github.com/skybaku/forkcast
+
+Original WooPayments issue
+https://github.com/Automattic/woocommerce-payments/issues/9195
+
+Affected user
+https://github.com/woocommerce/woocommerce-paypal-payments/issues/2481#issuecomment-2260775667
+
+Maintainers' change
+https://github.com/Automattic/woocommerce-payments/pull/9200

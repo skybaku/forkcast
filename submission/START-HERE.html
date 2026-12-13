@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' data: blob:; img-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Forkcast | Archil Holiday Hackathon entry</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103732;--green:#00654c;--mint:#86edc2;--muted:#49655e;--soft:#eff6f1;--hair:#d1e1d9;--paper:#f5f8f5}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green);text-underline-offset:3px;font-weight:650}
+button,input,textarea{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #0d9470;outline-offset:3px}
+.wrap{margin:auto;max-width:1170px;padding:0 28px}
+header{background:#fff;border-bottom:1px solid var(--hair)}
+.head,.brand,.row,.titlebar,.side,.job,.asset,.controls,footer{display:flex;align-items:center}
+.head,.row,.titlebar,footer{justify-content:space-between;gap:14px}
+.head{min-height:76px}
+.brand{gap:10px;letter-spacing:-.05em;font-size:25px;font-weight:790}
+.side{gap:24px;font-size:14px}
+.side a{text-decoration:none}.exit{vertical-align:-1px}.side .exit,footer .exit{width:11px;height:11px}
+.side a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+.titlebar{margin:36px 0 24px;align-items:flex-end}
+h1{font-size:clamp(32px,3.9vw,47px);line-height:1.1;letter-spacing:-.055em;margin-top:4px}
+.over,.deadline strong{font:700 12px/1.45 ui-monospace,monospace;letter-spacing:.084em;text-transform:uppercase;color:var(--green)}
+.deadline{border-left:2px solid #72cda6;padding:2px 0 2px 16px;font-size:14px}
+.deadline b{display:block;font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:22px}
+.card{min-width:0;background:#fff;border:1px solid var(--hair);border-radius:20px;padding:26px;box-shadow:0 4px 14px #0c463003}
+.job{gap:12px;margin-bottom:12px}
+.step{font-size:15px;font-weight:700;display:grid;place-items:center;border-radius:50%;background:#dff6e9;color:#035840;width:31px;height:31px;flex:none}
+h2{font-size:24px;font-weight:720;letter-spacing:-.04em;line-height:1.24}
+p,.sub{color:var(--muted);font-size:15px}
+p strong{color:var(--ink)}
+.media{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:12px;background:#082f2d;margin:18px 0 13px;isolation:isolate}
+video{display:block;width:100%;height:100%;object-fit:contain}
+.asset{gap:15px;font-size:14px;flex-wrap:wrap;line-height:1.5;margin:0 0 15px}
+.asset a{text-decoration:underline}
+.row{margin-top:16px}
+h3,label{font-size:14px;font-weight:690}
+label{display:block;margin:19px 0 8px}
+input,textarea,.text{width:100%;border-radius:10px;line-height:1.5;border:1px solid var(--hair);padding:12px 14px;background:#f9fbf9;font-size:15px;display:block;margin:6px 0;resize:vertical}
+input{background:white;min-height:46px;font-size:16px}
+textarea{min-height:124px}
+.text,pre{overflow-wrap:anywhere;white-space:pre-wrap;font-family:inherit}
+pre{line-height:1.56;font-size:15px}
+#tweet{background:#f0f7f3;border-radius:12px;padding:16px 18px;margin:10px 0 16px;border:1px solid #d6e8dd;min-height:205px}
+.mainbtn,.copy,button{border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;font-weight:680;cursor:pointer}
+.mainbtn{background:var(--green);color:#fff;padding:13px 16px;width:100%;gap:12px;margin-top:14px}
+.mainbtn:hover{background:#034a3c}
+.mainbtn[aria-disabled=true]{background:#e1ebe6;color:#50655e;cursor:default}
+.copy{background:var(--soft);color:var(--green);font-size:13px;min-height:32px;padding:4px 12px}
+.copy:hover{background:#dceee2}
+.copy:disabled{color:#526860;opacity:.72;cursor:default}
+#feedback{font-size:13px;min-height:20px;margin:7px 0;color:#546b62}
+#feedback.warn{color:#9e3b18}
+#feedback.good{color:var(--green)}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:500;line-height:1.5;margin:17px 0 5px}
+.check input{accent-color:var(--green);padding:0;margin:2px 0 0 0;width:18px;height:18px;min-height:0;flex:none}
+#count{font-size:13px;color:var(--muted)}
+.rule{padding-top:17px;border-top:1px solid var(--hair);font-size:14px;margin-top:21px}
+footer{margin:22px 0 38px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:870px){.wrap{max-width:640px;padding:0 18px}.grid{grid-template-columns:1fr}.titlebar{flex-direction:column;align-items:flex-start;margin:24px 0 19px;gap:13px}.head{min-height:65px}.card{padding:20px}.deadline b{display:inline-block;margin-left:6px}.deadline{padding-left:9px}.side{gap:15px}}
+@media(max-width:440px){.wrap{padding:0 12px}.card{padding:16px}h2{font-size:21px}.brand{font-size:22px}.side{gap:12px;font-size:13px}.asset{gap:11px;font-size:13px}pre{font-size:14px}.deadline b{display:block;margin:2px 0 0}.row{gap:5px}.copy{font-size:12px;padding:4px 9px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head"><div class="brand">
+<svg width="36" height="36" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="15" fill="#083c34"/><g fill="#083c34" stroke="#86edc2" stroke-width="3.5" stroke-linecap="round"><path fill="none" d="M15 36V14M15 29C15 21 32 26 32 15"/><circle cx="15" cy="11" r="5"/><circle cx="32" cy="11" r="5"/><circle cx="15" cy="36" r="5"/></g></svg>Forkcast</div>
+<div class="side"><a href="https://github.com/skybaku/forkcast" rel="noopener noreferrer" target="_blank">GitHub <svg class="exit" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a><a href="https://archil.com/holiday-hackathon" rel="noopener noreferrer" target="_blank">Rules <svg class="exit" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a></div></div></header>
+<main class="wrap">
+<div class="titlebar"><div><div class="over">Archil Holiday Hackathon</div><h1>Submit Forkcast</h1></div><div class="deadline"><strong>Post on X by</strong><b>Dec 14, 2026 · 11:59 PM Pacific</b></div></div>
+<div class="grid">
+<section class="card">
+<div class="job"><span class="step">1</span><h2>Upload the demo to YouTube</h2></div>
+<p>Use <strong>Forkcast.mp4</strong> and choose <strong>Unlisted</strong> or <strong>Public</strong>. Anyone with the link must be able to watch.</p>
+<div class="media"><video id="video" preload="metadata" playsinline controls poster="Thumbnail.jpg" src="Forkcast.mp4" aria-label="Forkcast, 60 second English demo"></video></div>
+<div class="asset"><a id="videoFile" href="Forkcast.mp4" download="Forkcast.mp4">MP4 · 1080p</a><a id="coverFile" href="Thumbnail.jpg" download="Thumbnail.jpg">Thumbnail</a><a id="captionFile" href="Forkcast.srt" download="Forkcast.srt">English subtitles</a></div>
+<div class="row"><h3 id="tl">Title</h3><button class="copy" data-copy="ytTitle">Copy title</button></div>
+<div class="text" id="ytTitle">Forkcast | Find the right upgrade without changing your live store</div>
+<div class="row"><h3 id="dl">Description</h3><button class="copy" data-copy="description">Copy description</button></div>
+<textarea readonly id="description" rows="5" aria-labelledby="dl">Forkcast tests upgrade paths on copies of your store. It checks each path against your requirements, then offers a plan for review. If none qualify, it tells you to wait. You decide what to apply.
+
+In this replay of a July 2024 WooPayments conflict, the store had to keep PayPal active and pass five checks from the shop page to the cart. Forkcast tried three paths in parallel on Archil. Only the direct upgrade from 7.9.2 to 8.0.1 met both requirements. The original store stayed on 7.9.2 and passed the same checks afterward.
+
+At noon UTC on July 31, the qualifying release was still unavailable. It shipped at 16:51 UTC. By 17:00 UTC, Forkcast could recommend it. Both views use the same recorded run, filtered by historical release time.
+
+The demo uses a WooCommerce sample store and historical packages. These versions are obsolete. We checked the shop, product page, catalog price, add-to-cart response and cart contents. We did not test checkout or payments, or deploy an upgrade to a live site.
+
+00:00 How Forkcast finds an upgrade path
+00:10 Candidate versions and three Archil forks
+00:22 Which paths pass the store checks
+00:37 Checking the cart and reviewing the decision
+00:49 How release time changes the recommendation
+
+Try the interactive demo offline
+https://github.com/skybaku/forkcast/archive/refs/heads/main.zip
+Extract the ZIP and open demo/Forkcast-Upgrade-EN.html.
+
+Code and instructions
+https://github.com/skybaku/forkcast
+
+Original WooPayments issue
+https://github.com/Automattic/woocommerce-payments/issues/9195
+
+Affected user
+https://github.com/woocommerce/woocommerce-paypal-payments/issues/2481#issuecomment-2260775667
+
+Maintainers&#x27; change
+https://github.com/Automattic/woocommerce-payments/pull/9200</textarea>
+<a class="mainbtn" href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer">Open YouTube Studio <svg class="exit" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+</section>
+<section class="card">
+<div class="job"><span class="step">2</span><h2>Review your X post</h2></div>
+<p>Your public X post is the entry. Include the repository, the YouTube video, <strong>@archildata</strong> and <strong>#ArchilHolidayHack</strong>.</p>
+<label for="url">YouTube link</label><input type="url" id="url" placeholder="Paste your video link here" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="feedback">
+<p id="feedback" role="status">Paste the watch or share link from YouTube.</p>
+<div class="row"><h3>Post preview</h3><span id="count"></span></div>
+<pre id="tweet">Forkcast tests upgrades on copies of your store and recommends a path or tells you to wait.
+
+In our WooCommerce replay, only 1 of 3 @archildata forks kept PayPal on and passed all 5 checks.
+
+https://github.com/skybaku/forkcast
+[YOUTUBE_URL]
+#ArchilHolidayHack</pre>
+<div class="row"><a href="#" id="verify" target="_blank" rel="noopener noreferrer" hidden>Check video <svg class="exit" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a><button class="copy" data-copy="tweet" disabled>Copy post</button></div>
+<label class="check" for="confirm"><input type="checkbox" id="confirm" disabled><span>I checked in a signed-out window that this link plays the correct 60-second demo.</span></label>
+<a class="mainbtn" id="compose" aria-disabled="true" target="_blank" rel="noopener noreferrer">Review on X <svg class="exit" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a>
+<p class="rule">Check your account, then choose <strong>Post</strong> once on X. Save the public post link. This page does not post for you.</p>
+</section>
+</div>
+<footer><span>Forkcast · English demo · 60 seconds</span><a href="https://github.com/skybaku/forkcast/blob/fd32b85d72d2b7e3f9e59d6293e44c22e4f1fabc/cases/woopayments/recorded/evidence.json" target="_blank" rel="noopener noreferrer">View the Archil recording data <svg class="exit" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13L13 3M4 3H13V12"/></svg></a></footer></main>
+<script>
+const byId=id=>document.getElementById(id);
+const demo=byId('video'),preview=byId('tweet'),tmpl=preview.textContent;
+const link=byId('url'),feedback=byId('feedback'),confirmBox=byId('confirm'),compose=byId('compose');
+const copyPost=document.querySelector('[data-copy="tweet"]');
+byId('videoFile').href=demo.getAttribute('src');
+byId('coverFile').href=demo.getAttribute('poster');
+const captions=document.createElement('track');
+captions.kind='subtitles';captions.srclang='en';captions.label='English';captions.src='data:text/vtt;base64,V0VCVlRUCgoxCjAwOjAwOjAwLjEwMCAtLT4gMDA6MDA6MDUuMjAwCkZvcmtjYXN0IHRlc3RzIHVwZ3JhZGVzIG9uIGNvcGllcy4KWW91ciBsaXZlIHN0b3JlIHN0YXlzIHVudG91Y2hlZC4KCjIKMDA6MDA6MDUuNjAwIC0tPiAwMDowMDoxMC40NTAKVXBncmFkZSBXb29QYXltZW50cyBmcm9tIDcuOS4yIHRvIDguMC54CmFuZCBrZWVwIFBheVBhbCBhY3RpdmUuCgozCjAwOjAwOjEwLjkwMCAtLT4gMDA6MDA6MTQuNTAwCkZvcmtjYXN0IGZpbmRzIHR3byByZWxlYXNlcwphbmQgYWRkcyBhIGNvbnRyb2wgdGVzdC4KCjQKMDA6MDA6MTQuOTAwIC0tPiAwMDowMDoxOC40MDAKQXJjaGlsIGZvcmtzIHRoZSBzYW1lIHN0b3JlCmludG8gdGhyZWUgaXNvbGF0ZWQgc2FuZGJveGVzLgoKNQowMDowMDoxOC40MDAgLS0+IDAwOjAwOjIxLjk1MApFYWNoIGNvcHkgcnVucyB0aGUgc2FtZSBmaXZlIGNoZWNrcwppbiBwYXJhbGxlbCB3aXRoIHRoZSBvdGhlcnMuCgo2CjAwOjAwOjIyLjMwMCAtLT4gMDA6MDA6MjYuODMwCldpdGggUGF5UGFsIG9uLCA4LjAuMCByZXR1cm5zIEhUVFAgNTAwCm9uIGFsbCBmaXZlIHJlcXVlc3RzLgoKNwowMDowMDoyNy4yMDAgLS0+IDAwOjAwOjMyLjAwMApEaXNhYmxpbmcgUGF5UGFsIGdldHMgZml2ZSBwYXNzZXMsCmJ1dCB0aGUgb3duZXIgbmVlZHMgUGF5UGFsLgoKOAowMDowMDozMi40MDAgLS0+IDAwOjAwOjM3LjMwMApHb2luZyBzdHJhaWdodCB0byA4LjAuMSBwYXNzZXMgYWxsIGZpdmUKY2hlY2tzIGFuZCBrZWVwcyBQYXlQYWwgYWN0aXZlLgoKOQowMDowMDozNy42NzAgLS0+IDAwOjAwOjQxLjYwMApUaGUgY2FydCBob2xkcyBvbmUgJDE4IGJlYW5pZS4KQ2hlY2tvdXQgYW5kIHBheW1lbnRzIHdlcmUgbm90IHRlc3RlZC4KCjEwCjAwOjAwOjQxLjk3MCAtLT4gMDA6MDA6NDUuMzQwCk9ubHkgdHJpYWwgQyBtZWV0cyBib3RoIHJlcXVpcmVtZW50cy4KCjExCjAwOjAwOjQ1LjUxMCAtLT4gMDA6MDA6NDguNzAwCkZvcmtjYXN0IHByb3Bvc2VzIGEgZGlyZWN0IHVwZ3JhZGUKZm9yIHJldmlldy4KCjEyCjAwOjAwOjQ4LjgyMCAtLT4gMDA6MDA6NTIuMTgwCkF0IG5vb24gVVRDIG9uIEp1bHkgMzEsIDIwMjQsCjguMC4xIHdhcyBub3QgYXZhaWxhYmxlIHlldC4KCjEzCjAwOjAwOjUyLjM1MCAtLT4gMDA6MDA6NTUuMDkwCkl0IGNhbWUgb3V0IGF0IDE2OjUxIFVUQy4KQnkgMTc6MDAsIG9uZSBwYXRoIHF1YWxpZmllZC4KCjE0CjAwOjAwOjU1LjQ1MCAtLT4gMDA6MDA6NTkuOTUwCkZvcmtjYXN0IHJlY29tbWVuZHMgNy45LjIgdG8gOC4wLjEuClRoZSBvcmlnaW5hbCBzdG9yZSBpcyB1bmNoYW5nZWQuCg==';demo.append(captions);
+function getId(raw){
+ let u;
+ try{u=new URL(raw.trim())}catch{return ''}
+ if(u.protocol!=='https:'||u.port||u.username||u.password)return '';
+ const host=u.hostname;
+ let id;
+ if(host==='youtu.be') id=u.pathname.match(/^\/([\w-]{11})\/?$/)?.[1];
+ else if(['www.youtube.com','youtube.com','m.youtube.com','music.youtube.com'].includes(host)){
+   if(u.pathname==='/watch' && u.searchParams.getAll('v').length===1)id=u.searchParams.get('v');
+   else id=u.pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})\/?$/)?.[1];
+ }
+ return /^[\w-]{11}$/.test(id||'')?id:'';
+}
+function composeLink(){
+ const ready=getId(link.value)&&confirmBox.checked;
+ compose.setAttribute('aria-disabled',ready?'false':'true');
+ if(ready)compose.href='https://x.com/intent/post?text='+encodeURIComponent(preview.textContent);
+ else compose.removeAttribute('href');
+}
+function update(){
+ const id=getId(link.value),hasText=!!link.value.trim();
+ const video=id?'https://youtu.be/'+id:'';
+ preview.textContent=id?tmpl.replace('[YOUTUBE_URL]',video):tmpl.replace('[YOUTUBE_URL]','[Add a YouTube video above]');
+ byId('verify').hidden=!id;
+ if(id)byId('verify').href=video;
+ else byId('verify').removeAttribute('href');
+ confirmBox.checked=false;confirmBox.disabled=!id;copyPost.disabled=!id;
+ feedback.textContent=id?'Video link added. Check playback before posting.':hasText?'Use the HTTPS watch or share link for one YouTube video.':'Paste the watch or share link from YouTube.';
+ feedback.className=id?'good':hasText?'warn':'';
+ const size=preview.textContent.replace(/https:\/\/\S+/g,'x'.repeat(23)).length;
+ byId('count').textContent=id?size+' / 280':'Waiting for a link';
+ composeLink();
+}
+link.addEventListener('input',update);confirmBox.addEventListener('change',composeLink);
+for(const b of document.querySelectorAll('[data-copy]')){
+ const prior=b.textContent;
+ let timer;
+ b.addEventListener('click',async()=>{
+ const el=byId(b.dataset.copy),s=el.value||el.textContent;
+ let ok=false;
+ try{await navigator.clipboard.writeText(s);ok=true}catch{
+   if(el.tagName==='TEXTAREA'){el.focus();el.select()}
+   else {const r=document.createRange();r.selectNodeContents(el);window.getSelection().removeAllRanges();window.getSelection().addRange(r)}
+   try{ok=document.execCommand('copy')}catch{}
+ }
+ b.textContent=ok?'Copied':'Select and copy';
+ clearTimeout(timer);
+ timer=setTimeout(()=>{b.textContent=prior},1700);
+ });
+}
+update();
+</script>
+</body>
+</html>

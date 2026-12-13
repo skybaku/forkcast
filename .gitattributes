@@ -1,3 +1,6 @@
 * text=auto eol=lf
+*.jpg binary
+*.mp4 binary
 *.png binary
 demo/Forkcast-Upgrade-EN.html linguist-generated=true
+submission/START-HERE.html linguist-generated=true

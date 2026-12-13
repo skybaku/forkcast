@@ -1,0 +1,7 @@
+Forkcast tests upgrades on copies of your store and recommends a path or tells you to wait.
+
+In our WooCommerce replay, only 1 of 3 @archildata forks kept PayPal on and passed all 5 checks.
+
+https://github.com/skybaku/forkcast
+[YOUTUBE_URL]
+#ArchilHolidayHack

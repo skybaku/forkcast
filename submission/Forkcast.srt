@@ -1,0 +1,68 @@
+1
+00:00:00,100 --> 00:00:05,200
+Forkcast tests upgrades on copies.
+Your live store stays untouched.
+
+2
+00:00:05,600 --> 00:00:10,450
+Upgrade WooPayments from 7.9.2 to 8.0.x
+and keep PayPal active.
+
+3
+00:00:10,900 --> 00:00:14,500
+Forkcast finds two releases
+and adds a control test.
+
+4
+00:00:14,900 --> 00:00:18,400
+Archil forks the same store
+into three isolated sandboxes.
+
+5
+00:00:18,400 --> 00:00:21,950
+Each copy runs the same five checks
+in parallel with the others.
+
+6
+00:00:22,300 --> 00:00:26,830
+With PayPal on, 8.0.0 returns HTTP 500
+on all five requests.
+
+7
+00:00:27,200 --> 00:00:32,000
+Disabling PayPal gets five passes,
+but the owner needs PayPal.
+
+8
+00:00:32,400 --> 00:00:37,300
+Going straight to 8.0.1 passes all five
+checks and keeps PayPal active.
+
+9
+00:00:37,670 --> 00:00:41,600
+The cart holds one $18 beanie.
+Checkout and payments were not tested.
+
+10
+00:00:41,970 --> 00:00:45,340
+Only trial C meets both requirements.
+
+11
+00:00:45,510 --> 00:00:48,700
+Forkcast proposes a direct upgrade
+for review.
+
+12
+00:00:48,820 --> 00:00:52,180
+At noon UTC on July 31, 2024,
+8.0.1 was not available yet.
+
+13
+00:00:52,350 --> 00:00:55,090
+It came out at 16:51 UTC.
+By 17:00, one path qualified.
+
+14
+00:00:55,450 --> 00:00:59,950
+Forkcast recommends 7.9.2 to 8.0.1.
+The original store is unchanged.
